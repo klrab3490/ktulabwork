@@ -7,6 +7,7 @@ import { Crumbs } from "@/components/site/crumbs";
 import { CopyButton } from "@/components/site/copy-button";
 import { ProgramSet } from "@/components/site/program-set";
 import { loadProgram } from "@/lib/content";
+import type { Algorithm, AlgorithmPart } from "@/lib/records/types";
 import { creditsFor, getExperiment, getLab, getSemester, semesters, site, type Contributor } from "@/lib/labs";
 
 export const dynamicParams = false;
@@ -40,6 +41,35 @@ function Section({ id, title, children }: { id: string; title: string; children:
             </h2>
             <div className="mt-4">{children}</div>
         </section>
+    );
+}
+
+function Steps({ steps }: { steps: string[] }) {
+    return (
+        <ol className="max-w-[68ch] space-y-2">
+            {steps.map((step, i) => (
+                <li key={i} className="grid grid-cols-[2.5rem_1fr] leading-relaxed">
+                    <span className="font-mono text-sm leading-relaxed text-muted-foreground">
+                        {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{step}</span>
+                </li>
+            ))}
+        </ol>
+    );
+}
+
+function AlgorithmView({ algorithm }: { algorithm: Algorithm }) {
+    if (typeof algorithm[0] === "string") return <Steps steps={algorithm as string[]} />;
+    return (
+        <div className="space-y-8">
+            {(algorithm as AlgorithmPart[]).map((part) => (
+                <div key={part.title}>
+                    <h3 className="mb-3 font-mono text-sm font-medium text-primary">{part.title}</h3>
+                    <Steps steps={part.steps} />
+                </div>
+            ))}
+        </div>
     );
 }
 
@@ -157,16 +187,7 @@ export default async function ExperimentPage({ params }: Props) {
 
                 {e.algorithm?.length ? (
                     <Section id="algorithm" title="Algorithm">
-                        <ol className="max-w-[68ch] space-y-2">
-                            {e.algorithm.map((step, i) => (
-                                <li key={i} className="grid grid-cols-[2.5rem_1fr] leading-relaxed">
-                                    <span className="font-mono text-sm leading-relaxed text-muted-foreground">
-                                        {String(i + 1).padStart(2, "0")}
-                                    </span>
-                                    <span>{step}</span>
-                                </li>
-                            ))}
-                        </ol>
+                        <AlgorithmView algorithm={e.algorithm} />
                     </Section>
                 ) : null}
 

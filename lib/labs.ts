@@ -4,10 +4,13 @@
  * so adding an experiment here is all it takes to publish a new page.
  *
  * Program source files live in content/<Semester>/<Lab>/ and are referenced
- * by path relative to that folder. Content fields (aim, algorithm, output,
- * result) are optional: anything left out renders as a "not written yet"
- * placeholder.
+ * by path relative to that folder. Aim and algorithm text lives in
+ * lib/records/ and is merged in below. Content fields are optional: anything
+ * left out renders as a "not written yet" note.
  */
+
+import { labRecords } from "@/lib/records";
+import type { Algorithm } from "@/lib/records/types";
 
 export type Contributor = {
     name: string;
@@ -29,7 +32,7 @@ export type Experiment = {
     number: string;
     title: string;
     aim?: string;
-    algorithm?: string[];
+    algorithm?: Algorithm;
     programs?: Program[];
     output?: string;
     result?: string;
@@ -395,6 +398,20 @@ export const semesters: Semester[] = [
         ],
     },
 ];
+
+// Merge aim/algorithm text from lib/records into each experiment.
+// Anything written directly in the data above takes precedence.
+for (const s of semesters) {
+    for (const l of s.labs) {
+        const records = labRecords[`${s.slug}/${l.slug}`] ?? {};
+        for (const e of l.experiments) {
+            const r = records[e.slug];
+            if (!r) continue;
+            e.aim ??= r.aim;
+            e.algorithm ??= r.algorithm;
+        }
+    }
+}
 
 /* ---------- lookups ---------- */
 
