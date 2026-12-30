@@ -10,13 +10,23 @@ export const records: LabRecords = {
             "Copy the burst times into an array sorted.",
             "Sort the processes in ascending order of arrival time, swapping the arrival times and the burst times in sorted together.",
             "Set time = 0.",
-            "For each process i in sorted order, set waiting[i] = time - arrival[i].",
+            "For each process i in sorted order, if time is less than arrival[i], the CPU is idle, so set time = arrival[i].",
+            "Set waiting[i] = time - arrival[i].",
             "Add the burst time of process i to time.",
             "Set turnaround[i] = burst time of process i + waiting[i].",
             "Find the average waiting time and the average turnaround time by dividing the sums by n.",
             "Print the process number, arrival time, burst time, waiting time and turnaround time of each process.",
             "Print the average waiting time and the average turnaround time.",
             "Stop.",
+        ],
+        output: "Enter no of processes: 4\nEnter the burst time: 5 3 8 2\nEnter the arrival time: 0 1 10 2\n\tProcess \t Arrival Time \t Burst Time \t Waiting Time \t Turn Around Time\n\tP0 \t\t 0 \t\t 5 \t\t 0 \t\t 5\n\tP1 \t\t 1 \t\t 3 \t\t 4 \t\t 7\n\tP3 \t\t 2 \t\t 2 \t\t 6 \t\t 8\n\tP2 \t\t 10 \t\t 8 \t\t 0 \t\t 8\nAverage Waiting Time : 2.500000\nAverage Turn Around Time : 7.000000",
+        outputKind: "run",
+        result: "The FCFS CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
+        fixes: [
+            {
+                file: "OS Programs/CPU Scheduling Algorithms/FCFS.c",
+                note: "Waiting time went negative when the CPU was idle before a process arrived, and the flag array used to match process numbers was never cleared. The clock now jumps ahead to the arrival time when the CPU is idle, and the flag array starts at zero.",
+            },
         ],
     },
     Exp1b: {
@@ -34,6 +44,15 @@ export const records: LabRecords = {
             "Find and print the average waiting time and the average turnaround time.",
             "Stop.",
         ],
+        output: "Enter No. of Processes: 4\nEnter Burst time for P1: 6\nEnter Burst time for P2: 8\nEnter Burst time for P3: 7\nEnter Burst time for P4: 3\n\tProcess\t\tBurst Time\tWaiting Time\tTurn Around Time\n\tP4\t\t3\t\t0\t\t3 \n\tP1\t\t6\t\t3\t\t9 \n\tP3\t\t7\t\t9\t\t16 \n\tP2\t\t8\t\t16\t\t24 \n\nAverage Waiting Time is: 7.000000\nAverage Turn Around Time is: 13.000000 ",
+        outputKind: "run",
+        result: "The SJF CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
+        fixes: [
+            {
+                file: "OS Programs/CPU Scheduling Algorithms/SJF.c",
+                note: "The flag array used to match process numbers was never cleared, and the averages used integer division. The flags are now set to zero first, and the averages are calculated and printed as floats.",
+            },
+        ],
     },
     Exp1c: {
         aim: "To write a C program to simulate the priority CPU scheduling algorithm and find the average waiting time and turnaround time.",
@@ -49,6 +68,15 @@ export const records: LabRecords = {
             "Print the process number, priority, burst time, waiting time and turnaround time of each process.",
             "Find and print the average waiting time and the average turnaround time.",
             "Stop.",
+        ],
+        output: "Enter No. of Processes: 5\nEnter Burst time for P1: 10\nEnter Priority for P1: 3\nEnter Burst time for P2: 1\nEnter Priority for P2: 1\nEnter Burst time for P3: 2\nEnter Priority for P3: 4\nEnter Burst time for P4: 1\nEnter Priority for P4: 5\nEnter Burst time for P5: 5\nEnter Priority for P5: 2\n\tProcess\t\tPriority\tBurst Time\tWaiting Time\tTurn Around Time\n\tP2\t\t1\t\t1\t\t0\t\t1 \n\tP5\t\t2\t\t5\t\t1\t\t6 \n\tP1\t\t3\t\t10\t\t6\t\t16 \n\tP3\t\t4\t\t2\t\t16\t\t18 \n\tP4\t\t5\t\t1\t\t18\t\t19 \n\nAverage Waiting Time is: 8.200000\nAverage Turn Around Time is: 12.000000 ",
+        outputKind: "run",
+        result: "The priority CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
+        fixes: [
+            {
+                file: "OS Programs/CPU Scheduling Algorithms/Priority.c",
+                note: "The flag array used to match process numbers was never cleared, and the averages used integer division. The flags are now set to zero first, and the averages are calculated and printed as floats.",
+            },
         ],
     },
     Exp1d: {
@@ -68,22 +96,35 @@ export const records: LabRecords = {
             "Find and print the average waiting time and the average turnaround time.",
             "Stop.",
         ],
+        output: "Enter Time Quantum: 2\nEnter No. of Processes: 3\nEnter Burst time for P1: 5\nEnter Burst time for P2: 3\nEnter Burst time for P3: 4\n\tProcess\t\tBurst Time\tWaiting Time\tTurn Around Time\n\tP1\t\t5\t\t7\t\t12 \n\tP2\t\t3\t\t6\t\t9 \n\tP3\t\t4\t\t7\t\t11 \n\nAverage Waiting Time is: 6.666667\nAverage Turn Around Time is: 10.666667 ",
+        outputKind: "run",
+        result: "The round robin CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
     },
     Exp2: {
         aim: "To write a C program to implement the Banker's algorithm for deadlock avoidance and find a safe sequence.",
         algorithm: [
             "Start.",
             "Read the number of processes np and the number of resources nr.",
-            "Read the claim vector, the allocated resource table and the maximum claim table.",
+            "Read the allocated resource table and the maximum claim table.",
             "Read the available resources vector and mark every process as not done.",
             "Calculate need[i][j] = max[i][j] - allocated[i][j] for every process and resource, and print the need table.",
             "For each process i that is not done, check whether need[i][j] is less than or equal to available[j] for every resource j.",
             "If the check passes, mark process i as done, print the available vector and print that process i is executing in a safe state.",
             "Append process i to the safe sequence and print the sequence so far.",
             "Add the resources allocated to process i to the available vector.",
-            "If any process is still not done, repeat from step 6.",
+            "If any process is still not done and at least one process finished in this pass, repeat from step 6.",
+            "If some processes are still not done but none finished in this pass, print that the system is in an unsafe state.",
             "Print the final available vector.",
             "Stop.",
+        ],
+        output: "\n Enter no. of Processes: 3\n\n Enter no. of Resources: 3\n\n Enter Allocated resource table: \n0 1 0\n2 0 0\n2 1 1\n\n Enter maximum claim table: \n7 5 3\n3 2 2\n2 2 2\n\n Enter available resources: 3 3 2\n\n Need Table is : \n7 \t4 \t3 \t\n1 \t2 \t2 \t\n0 \t1 \t1 \t\n\n Available vector: 3\t3\t2\t\n Process 1 is executing \n Process is in safe state\n Safe state sequence is :P1\t\n Available vector: 5\t3\t2\t\n Process 2 is executing \n Process is in safe state\n Safe state sequence is :P1\tP2\t\n Available vector: 7\t4\t3\t\n Process 0 is executing \n Process is in safe state\n Safe state sequence is :P1\tP2\tP0\t\n Available vector: 7\t5\t3\t",
+        outputKind: "run",
+        result: "The Banker's algorithm for deadlock avoidance was implemented in C, and a safe sequence was found and verified.",
+        fixes: [
+            {
+                file: "OS Programs/Banker's Algorithm.c",
+                note: "The claim vector was read but never used, and an unsafe state made the program call itself forever. The unused input is removed, and the program now prints that the system is unsafe when no waiting process can run.",
+            },
         ],
     },
     Exp3: {
@@ -101,6 +142,15 @@ export const records: LabRecords = {
             "Print the final contents of the frames.",
             "Stop.",
         ],
+        output: "Enter no. of Reference Strings: 12\nEnter Reference String sizes:1 2 3 4 1 2 5 1 2 3 4 5\nEnter no. of Frames: 3\n\n  No. of Page Faults: 9 \n No. of Page hits: 3 \n Final Frame Status: \n4 \n3 \n5 ",
+        outputKind: "run",
+        result: "The FIFO page replacement algorithm was implemented in C, and the number of page faults was found and verified.",
+        fixes: [
+            {
+                file: "OS Programs/FIFO Page Replacement.c",
+                note: "The final frame printout ran from frame[nf] down to frame[1], so it printed one slot past the end and skipped frame[0]. It now prints frame[nf-1] down to frame[0].",
+            },
+        ],
     },
     Exp4: {
         aim: "To write a C program to simulate the FCFS disk scheduling algorithm and find the total seek distance.",
@@ -115,6 +165,9 @@ export const records: LabRecords = {
             "Print the seek movement sequence starting from inPos followed by every request in order.",
             "Stop.",
         ],
+        output: "Enter no. of Requests: 6\nEnter Requests Sequence: 98 183 37 122 14 124\nEnter Initial head position: 53\nTotal seek distance is 579\n Seek Movement sequece:53-> 98 -> 183 -> 37 -> 122 -> 14 -> 124 ",
+        outputKind: "run",
+        result: "The FCFS disk scheduling algorithm was implemented in C, and the total seek distance was found and verified.",
     },
     Exp5: {
         aim: "To write 8086 assembly language programs to perform 8-bit and 16-bit addition, subtraction, multiplication and division using a trainer kit.",
@@ -176,7 +229,7 @@ export const records: LabRecords = {
                     "Load the multiplicand from 1200H into AL.",
                     "Load the multiplier from 1202H into BL.",
                     "Multiply AL by BL, which leaves the product in AX.",
-                    "Store the product at 1204H.",
+                    "Store the 16-bit product in AX at 1204H.",
                     "Stop.",
                 ],
             },
@@ -186,8 +239,10 @@ export const records: LabRecords = {
                     "Start.",
                     "Load the dividend from 1200H into AL.",
                     "Load the divisor from 1202H into BL.",
+                    "Clear AH so that AX holds only the 8-bit dividend.",
                     "Divide AX by BL, which leaves the quotient in AL and the remainder in AH.",
                     "Store the quotient in AL at 1204H.",
+                    "Store the remainder in AH at 1206H.",
                     "Stop.",
                 ],
             },
@@ -249,20 +304,92 @@ export const records: LabRecords = {
                     "Load the multiplier from 1202H into BX.",
                     "Multiply AX by BX, which leaves the lower word of the product in AX and the upper word in DX.",
                     "Store the lower word of the product in AX at 1204H.",
+                    "Store the upper word of the product in DX at 1206H.",
                     "Stop.",
                 ],
             },
             {
-                title: "16-bit by 8-bit division (16 bit div.asm)",
+                title: "16-bit division (16 bit div.asm)",
                 steps: [
                     "Start.",
                     "Load the 16-bit dividend from 1200H into AX.",
-                    "Load the 8-bit divisor from 1202H into BL.",
-                    "Divide AX by BL, which leaves the quotient in AL and the remainder in AH.",
-                    "Store the quotient in AL at 1203H.",
-                    "Store the remainder in AH at 1204H.",
+                    "Clear DX so that DX:AX holds only the 16-bit dividend.",
+                    "Load the 16-bit divisor from 1202H into BX.",
+                    "Divide DX:AX by BX, which leaves the quotient in AX and the remainder in DX.",
+                    "Store the quotient in AX at 1204H.",
+                    "Store the remainder in DX at 1206H.",
                     "Stop.",
                 ],
+            },
+        ],
+        output: [
+            {
+                title: "8-bit addition without carry (8 bit add without carry.asm)",
+                text: "Input\n1200: 25\n1202: 12\n\nOutput\n1204: 37",
+            },
+            {
+                title: "8-bit addition with carry (8 bit add with carry.asm)",
+                text: "Input\n1200: 9C\n1202: 85\n\nOutput\n1204: 21\n1206: 01",
+            },
+            {
+                title: "8-bit subtraction without borrow (8 bit sub without carry.asm)",
+                text: "Input\n1200: 45\n1202: 23\n\nOutput\n1204: 22",
+            },
+            {
+                title: "8-bit subtraction with borrow (8 bit sub with borrow.asm)",
+                text: "Input\n1200: 23\n1202: 45\n\nOutput\n1204: DE\n1206: 01",
+            },
+            {
+                title: "8-bit multiplication (8 bit mul.asm)",
+                text: "Input\n1200: 25\n1202: 12\n\nOutput\n1204: 9A\n1205: 02",
+            },
+            {
+                title: "8-bit division (8 bit div.asm)",
+                text: "Input\n1200: 64\n1202: 07\n\nOutput\n1204: 0E\n1206: 02",
+            },
+            {
+                title: "16-bit addition without carry (16 bit add without carry.asm)",
+                text: "Input\n1200: 34\n1201: 12\n1202: 78\n1203: 56\n\nOutput\n1204: AC\n1205: 68",
+            },
+            {
+                title: "16-bit addition with carry (16 bit add with carry.asm)",
+                text: "Input\n2000: 76\n2001: 98\n2002: CD\n2003: AB\n\nOutput\n2004: 43\n2005: 44\n2006: 01",
+            },
+            {
+                title: "16-bit subtraction without borrow (16 bit sub without carry.asm)",
+                text: "Input\n1200: 78\n1201: 56\n1202: 34\n1203: 12\n\nOutput\n1204: 44\n1205: 44",
+            },
+            {
+                title: "16-bit subtraction with borrow (16 bit sub with borrow.asm)",
+                text: "Input\n1200: 34\n1201: 12\n1202: 78\n1203: 56\n\nOutput\n1204: BC\n1205: BB\n1206: 01",
+            },
+            {
+                title: "16-bit multiplication (16 bit mul.asm)",
+                text: "Input\n1200: 34\n1201: 12\n1202: 78\n1203: 56\n\nOutput\n1204: 60\n1205: 00\n1206: 26\n1207: 06",
+            },
+            {
+                title: "16-bit division (16 bit div.asm)",
+                text: "Input\n1200: 78\n1201: 56\n1202: 34\n1203: 12\n\nOutput\n1204: 04\n1205: 00\n1206: A8\n1207: 0D",
+            },
+        ],
+        outputKind: "expected",
+        result: "The 8086 assembly language programs for 8-bit and 16-bit arithmetic operations were executed on the trainer kit and the results were verified.",
+        fixes: [
+            {
+                file: "8086 Programs/Arithmetic Operations/8 bit mul.asm",
+                note: "Only AL was stored, so the upper byte of the product in AH was lost. The full 16-bit product in AX is now stored at 1204H.",
+            },
+            {
+                file: "8086 Programs/Arithmetic Operations/8 bit div.asm",
+                note: "AH was not cleared before DIV BL, so leftover data in AH became part of the dividend, and the remainder was not saved. AH is now cleared first and the remainder is stored at 1206H.",
+            },
+            {
+                file: "8086 Programs/Arithmetic Operations/16 bit mul.asm",
+                note: "Only AX was stored, so the upper word of the product in DX was lost. DX is now stored at 1206H as well.",
+            },
+            {
+                file: "8086 Programs/Arithmetic Operations/16 bit div.asm",
+                note: "It divided a 16-bit number by an 8-bit divisor. It now clears DX, divides DX:AX by the 16-bit divisor in BX, and stores the quotient at 1204H and the remainder at 1206H.",
             },
         ],
     },
@@ -337,6 +464,34 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "AND operation (and.asm)",
+                text: "Input\n1200: 3C\n1201: 5A\n1202: F0\n1203: 0F\n\nOutput\n1204: 30\n1205: 0A",
+            },
+            {
+                title: "OR operation (or.asm)",
+                text: "Input\n1200: 3C\n1201: 5A\n1202: F0\n1203: 0F\n\nOutput\n1204: FC\n1205: 5F",
+            },
+            {
+                title: "NOT operation (not.asm)",
+                text: "Input\n1200: 3C\n1201: 5A\n\nOutput\n1204: C3\n1205: A5",
+            },
+            {
+                title: "NAND operation (nand.asm)",
+                text: "Input\n1200: 3C\n1201: 5A\n1202: F0\n1203: 0F\n\nOutput\n1204: CF\n1205: F5",
+            },
+            {
+                title: "NOR operation (nor.asm)",
+                text: "Input\n1200: 3C\n1201: 5A\n1202: F0\n1203: 0F\n\nOutput\n1204: 03\n1205: A0",
+            },
+            {
+                title: "XOR operation (xor.asm)",
+                text: "Input\n1200: 3C\n1201: 5A\n1202: F0\n1203: 0F\n\nOutput\n1204: CC\n1205: 55",
+            },
+        ],
+        outputKind: "expected",
+        result: "The 8086 assembly language programs for the logical operations AND, OR, NOT, NAND, NOR and XOR were executed on the trainer kit and the results were verified.",
     },
     Exp7: {
         aim: "To write 8086 assembly language programs to convert an 8-bit BCD number to hexadecimal and an 8-bit hexadecimal number to BCD.",
@@ -361,14 +516,34 @@ export const records: LabRecords = {
                 steps: [
                     "Start.",
                     "Load the hexadecimal number from 1300H into BL.",
-                    "Clear AL.",
+                    "Clear AL and clear CL to hold the hundreds digit.",
+                    "If BL is zero, go to step 9.",
                     "Add 01H to AL.",
-                    "Decimal adjust AL using DAA so that it stays in BCD form.",
+                    "Decimal adjust AL using DAA so that it stays in BCD form. If DAA sets the carry flag, increment CL.",
                     "Decrement BL.",
-                    "If BL is not zero, repeat from step 4.",
-                    "Store the BCD result in AL at 1301H.",
+                    "If BL is not zero, repeat from step 5.",
+                    "Store the tens and units digits in AL at 1301H.",
+                    "Store the hundreds digit in CL at 1302H.",
                     "Stop.",
                 ],
+            },
+        ],
+        output: [
+            {
+                title: "BCD to hexadecimal (bcd to hex.asm)",
+                text: "Input\n1200: 45\n\nOutput\n1201: 2D",
+            },
+            {
+                title: "Hexadecimal to BCD (hex to bcd.asm)",
+                text: "Input\n1300: FF\n\nOutput\n1301: 55\n1302: 02",
+            },
+        ],
+        outputKind: "expected",
+        result: "The 8086 assembly language programs for BCD to hexadecimal and hexadecimal to BCD conversion were executed on the trainer kit and the results were verified.",
+        fixes: [
+            {
+                file: "8086 Programs/Code Conversion/hex to bcd.asm",
+                note: "An input of 0 looped 256 times, and inputs above 99 lost the hundreds digit. The program now skips the loop for 0 and counts the DAA carries in CL, storing the hundreds digit at 1302H.",
             },
         ],
     },
@@ -378,7 +553,7 @@ export const records: LabRecords = {
             "Start.",
             "Store the stepping sequence 09H, 05H, 06H, 0AH as a table at address 1018H.",
             "Load the table address 1018H into DI.",
-            "Load the step count 04H into CL.",
+            "Load the step count 0004H into CX.",
             "Load the step code at [DI] into AL.",
             "Send AL to the motor through output port C0H.",
             "Load the delay count 1010H into DX.",
@@ -387,6 +562,15 @@ export const records: LabRecords = {
             "Decrement the count and repeat from step 5 until all four step codes are sent.",
             "Jump back to step 3 to keep the motor rotating.",
             "Stop.",
+        ],
+        output: "Input\n1018: 09\n1019: 05\n101A: 06\n101B: 0A\n\nOutput\nPort C0: 09, 05, 06, 0A, 09, 05, 06, 0A, ... (repeats)\nThe stepper motor rotates continuously.",
+        outputKind: "expected",
+        result: "The stepper motor was interfaced with the 8086 trainer kit and rotated continuously, and the output was verified.",
+        fixes: [
+            {
+                file: "8086 Programs/Stepper Motor.asm",
+                note: "LOOP counts with CX but only CL was set, and the jump targets skipped the delay loop and the reload of AL. It now uses MOV CX, 0004, and the JNZ and LOOP addresses are corrected for the new layout.",
+            },
         ],
     },
     Exp9: {
@@ -403,6 +587,9 @@ export const records: LabRecords = {
             "Decrement CX and repeat from step 8 until CX becomes zero, blanking the remaining digits.",
             "Stop.",
         ],
+        output: "Input\nControl port C2: 00, CC, 90\nData port C0: 88, then FF five times\n\nOutput\nDigit 1 shows the character with seven-segment code 88.\nThe other digits are blank.",
+        outputKind: "expected",
+        result: "The 8279 keyboard and display controller was interfaced with the 8086 trainer kit and the character was displayed, and the output was verified.",
     },
     Exp10: {
         aim: "To write 8051 assembly language programs to perform 8-bit addition, subtraction, multiplication and division.",
@@ -460,6 +647,32 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "8-bit addition (add.asm)",
+                text: "Input\nA = 20\nImmediate data = 10\n\nOutput\n4500: 30",
+            },
+            {
+                title: "8-bit subtraction (sub.asm)",
+                text: "Input\nA = 50\nImmediate data = 40\n\nOutput\n4500: 10",
+            },
+            {
+                title: "8-bit multiplication (mul.asm)",
+                text: "Input\nA = 0A\nB = 88\n\nOutput\n4500: 50\n4501: 05",
+            },
+            {
+                title: "8-bit division (div.asm)",
+                text: "Input\nA = 20\nB = 10\n\nOutput\n4500: 02\n4501: 00",
+            },
+        ],
+        outputKind: "expected",
+        result: "The 8051 assembly language programs for 8-bit addition, subtraction, multiplication and division were executed and the results were verified.",
+        fixes: [
+            {
+                file: "8051 Programs/sub.asm",
+                note: "SUB is not an 8051 instruction. It now uses SUBB, which is correct because the carry is already cleared with CLR C.",
+            },
+        ],
     },
     Exp11: {
         aim: "To write assembly language programs using MASM to sort an array of numbers in ascending order and to search for a number in an array.",
@@ -499,6 +712,28 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "Sorting in ascending order (SORT.ASM)",
+                text: "Input\nSTRING1: 99 12 56 45 36\n\nOutput\nSTRING1: 12 36 45 56 99",
+            },
+            {
+                title: "Linear search (SEARCH.ASM)",
+                text: "Input\nSTRING1: 11 22 33 44 55\nSE = 38\n\nOutput\nNOT FOUND",
+            },
+        ],
+        outputKind: "expected",
+        result: "The MASM programs to sort an array in ascending order and to search for a number in an array were executed and the results were verified.",
+        fixes: [
+            {
+                file: "MASM Programs/SORT.ASM",
+                note: "The ASSUME directive was missing the comma between CS:CODE and DS:DATA, so MASM rejected it. The comma is added.",
+            },
+            {
+                file: "MASM Programs/SEARCH.ASM",
+                note: "CX was set to 4 for a five-element array, so the last element was never checked. CX is now 5.",
+            },
+        ],
     },
     Exp12: {
         aim: "To write assembly language programs using MASM to perform addition, subtraction, multiplication and division of 8-bit numbers and to sort an array.",
@@ -512,7 +747,8 @@ export const records: LabRecords = {
                     "Load N1 into AL and N2 into BL.",
                     "Add BL to AL.",
                     "Store the sum in AL into N3.",
-                    "Return control to the debugger using INT 3.",
+                    "Load 4C00H into AX and return control to the debugger using INT 3.",
+                    "If the program continues, call INT 21H to end it and return to DOS.",
                     "Stop.",
                 ],
             },
@@ -525,7 +761,8 @@ export const records: LabRecords = {
                     "Load N1 into AL and N2 into BL.",
                     "Subtract BL from AL.",
                     "Store the difference in AL into N3.",
-                    "Return control to the debugger using INT 3.",
+                    "Load 4C00H into AX and return control to the debugger using INT 3.",
+                    "If the program continues, call INT 21H to end it and return to DOS.",
                     "Stop.",
                 ],
             },
@@ -533,12 +770,13 @@ export const records: LabRecords = {
                 title: "Multiplication (mul.asm)",
                 steps: [
                     "Start.",
-                    "Define N1 = 08, N2 = 02 and an empty byte N3 in the data segment.",
+                    "Define the bytes N1 = 08 and N2 = 02 and an empty word N3 in the data segment.",
                     "Initialise DS with the address of the data segment.",
                     "Load N1 into AL and N2 into BL.",
                     "Multiply AL by BL, which leaves the product in AX.",
-                    "Store the product in AL into N3.",
-                    "Return control to the debugger using INT 3.",
+                    "Store the 16-bit product in AX into N3.",
+                    "Load 4C00H into AX and return control to the debugger using INT 3.",
+                    "If the program continues, call INT 21H to end it and return to DOS.",
                     "Stop.",
                 ],
             },
@@ -552,9 +790,48 @@ export const records: LabRecords = {
                     "Divide AX by BL, which leaves the quotient in AL and the remainder in AH.",
                     "Store the quotient in AL into N3.",
                     "Store the remainder in AH into N4.",
-                    "Return control to the debugger using INT 3.",
+                    "Load 4C00H into AX and return control to the debugger using INT 3.",
+                    "If the program continues, call INT 21H to end it and return to DOS.",
                     "Stop.",
                 ],
+            },
+        ],
+        output: [
+            {
+                title: "Addition (add.asm)",
+                text: "Input\nN1 = 08\nN2 = 02\n\nOutput\nAL = 0A\nN3 = 0A",
+            },
+            {
+                title: "Subtraction (sub.asm)",
+                text: "Input\nN1 = 08\nN2 = 02\n\nOutput\nAL = 06\nN3 = 06",
+            },
+            {
+                title: "Multiplication (mul.asm)",
+                text: "Input\nN1 = 08\nN2 = 02\n\nOutput\nAX = 0010\nN3 = 0010",
+            },
+            {
+                title: "Division (div.asm)",
+                text: "Input\nN1 = 0008\nN2 = 03\n\nOutput\nAL = 02 (quotient)\nAH = 02 (remainder)\nN3 = 02\nN4 = 02",
+            },
+        ],
+        outputKind: "expected",
+        result: "The MASM programs for 8-bit addition, subtraction, multiplication and division were executed and the results were verified.",
+        fixes: [
+            {
+                file: "MASM Programs/Arithmetic Operations/add.asm",
+                note: "AX was loaded with 4C00H but INT 21H was never called, so the program ran past its end outside the debugger. INT 21H is added after INT 3.",
+            },
+            {
+                file: "MASM Programs/Arithmetic Operations/sub.asm",
+                note: "AX was loaded with 4C00H but INT 21H was never called, so the program ran past its end outside the debugger. INT 21H is added after INT 3.",
+            },
+            {
+                file: "MASM Programs/Arithmetic Operations/mul.asm",
+                note: "Only AL of the product was stored, and INT 21H was never called. N3 is now a word that holds the full product in AX, and INT 21H is added after INT 3.",
+            },
+            {
+                file: "MASM Programs/Arithmetic Operations/div.asm",
+                note: "It called INT 21, which is interrupt 15H in decimal, instead of INT 21H. It now calls INT 21H.",
             },
         ],
     },
@@ -564,19 +841,37 @@ export const records: LabRecords = {
             "Start.",
             "Open the source program input.txt for reading and symtab.txt for writing.",
             "Read the first line as label, opcode and operand.",
-            "If the opcode is START, save the operand as the starting address, set LOCCTR to it and print the line. Otherwise set LOCCTR = 0.",
+            "If the opcode is START, read the operand as a hexadecimal starting address, set LOCCTR to it and print the line. Otherwise set LOCCTR = 0.",
             "Read the label and opcode of the next line, then its operand.",
-            "Print the line with the current LOCCTR.",
-            "If the line has a label, write LOCCTR and the label to symtab.txt.",
+            "Print the line with the current LOCCTR in hexadecimal.",
+            "If the line has a label, write LOCCTR in hexadecimal and the label to symtab.txt.",
             "Search optab.txt for the opcode. If it is found, add 3 to LOCCTR.",
             "If the opcode is WORD, add 3 to LOCCTR.",
             "If the opcode is RESW, add 3 times the operand to LOCCTR.",
             "If the opcode is BYTE, add 1 to LOCCTR for an X'' constant, or the number of characters for a C'' constant.",
             "If the opcode is RESB, add the operand to LOCCTR.",
             "Repeat from step 5 until the end of input.txt.",
-            "When the END line is reached, print the program length as LOCCTR minus the starting address.",
+            "When the END line is reached, print the program length, LOCCTR minus the starting address, in hexadecimal.",
             "Close all the files.",
             "Stop.",
+        ],
+        output: [
+            {
+                title: "Console output",
+                text: "\tCOPY\tSTART\t1000\n\n1000\t-\tLDA\tALPHA\n\n1003\t-\tADD\tONE\n\n1006\t-\tSUB\tTWO\n\n1009\t-\tSTA\tBETA\n\n100C\tALPHA\tBYTE\tC'KLNCE'\n\n1011\tONE\tRESB\t2\n\n1013\tTWO\tWORD\t5\n\n1016\tBETA\tRESW\t1\n\n1019\t-\tEND\t-\n\nprogram length= 19",
+            },
+            {
+                title: "symtab.txt (generated)",
+                text: "\n100C\tALPHA\n\n1011\tONE\n\n1013\tTWO\n\n1016\tBETA",
+            },
+        ],
+        outputKind: "run",
+        result: "Pass one of a two-pass assembler was implemented in C, and the intermediate listing, symbol table and program length were generated and verified.",
+        fixes: [
+            {
+                file: "SS Programs/Pass 1/pass1.c",
+                note: "The starting address and LOCCTR were read and printed in decimal, so addresses after 1009 were wrong for SIC. They are now read and printed in hexadecimal, including the symbol table and the program length.",
+            },
         ],
     },
     Exp14: {
@@ -588,14 +883,35 @@ export const records: LabRecords = {
             "If the opcode is START, save the operand as the starting address and read the program length from length.txt.",
             "Print the header record H^name^starting address^length, and begin the text record T^starting address^.",
             "Read the next line of input.txt.",
-            "If the opcode is found in optab.txt, search symbol.txt for the operand and print the machine opcode followed by the symbol's address as the object code.",
-            "If the opcode is WORD, print the operand padded with zeros to six digits as the object code.",
-            "If the opcode is BYTE, print the ASCII code of each character of the constant as the object code.",
+            "If the opcode is found in optab.txt, search symbol.txt from the beginning for the operand and print the machine opcode followed by the symbol's address as the object code.",
+            "If the opcode is WORD, print the operand as a six-digit hexadecimal number as the object code.",
+            "If the opcode is BYTE, print the hexadecimal ASCII code of each character between the quotes as the object code.",
             "Reopen optab.txt for the next lookup.",
             "Repeat from step 6 until the opcode is END.",
             "Print the end record E^starting address.",
             "Close all the files.",
             "Stop.",
+        ],
+        output: "H^COPY^1000^19\nT^001000^00100C^011011^051013^231016^4B4C4E4345^000005^\nE^001000",
+        outputKind: "run",
+        result: "Pass two of a two-pass assembler was implemented in C, and the object program was generated and verified.",
+        fixes: [
+            {
+                file: "SS Programs/Pass 2/pass2.c",
+                note: "symbol.txt was never rewound, so symbols were only found if they appeared in table order. It is now rewound for each lookup, BYTE no longer outputs the closing quote, and BYTE and WORD object code is printed in hexadecimal.",
+            },
+            {
+                file: "SS Programs/Pass 2/input.txt",
+                note: "The addresses were in decimal. They are now the hexadecimal addresses that pass one produces.",
+            },
+            {
+                file: "SS Programs/Pass 2/symbol.txt",
+                note: "The addresses were in decimal. They are now the hexadecimal addresses that pass one produces.",
+            },
+            {
+                file: "SS Programs/Pass 2/length.txt",
+                note: "The program length was 26, which did not match the input. It is now 19, the hexadecimal length that pass one produces.",
+            },
         ],
     },
     Exp15: {
@@ -607,13 +923,22 @@ export const records: LabRecords = {
             "Extract the program name from the header record and print it.",
             "If the name does not match the name entered, stop.",
             "Read the next record from input.txt.",
-            "If it is a text record, extract its starting address.",
+            "If it is a text record, extract its hexadecimal starting address.",
             "Skip the record type, starting address and length fields to reach the object code.",
-            "Print each pair of hexadecimal digits with the current address, then increment the address.",
+            "Print each pair of hexadecimal digits with the current address in hexadecimal, then increment the address.",
             "Skip any ^ separators and continue until the $ at the end of the record.",
             "Repeat from step 6 until the end record E is reached.",
             "Close the file.",
             "Stop.",
+        ],
+        output: "Enter Program Name: SAMPLE\n\nName from Obj. SAMPLE\n001000 \t 00\n001001 \t 10\n001002 \t 03\n001003 \t 07\n001004 \t 10\n001005 \t 09\n002000 \t 11\n002001 \t 11\n002002 \t 11",
+        outputKind: "run",
+        result: "The absolute loader was implemented in C, and the object code was loaded at the correct addresses and verified.",
+        fixes: [
+            {
+                file: "SS Programs/Absolute Loader/absolute.c",
+                note: "The starting address was copied into the wrong array, so the load addresses were garbage, and the loops used the comma operator and an uninitialised j. The address is now read from the text record in hexadecimal, the loops are fixed, and addresses are printed in hexadecimal.",
+            },
         ],
     },
     Exp16: {
@@ -626,13 +951,26 @@ export const records: LabRecords = {
             "If it is a header record H, read the program name, its address and its length.",
             "If it is a text record T, read the starting address, the record length and the relocation bitmask.",
             "Add the actual starting address to the text record address.",
-            "Convert the hexadecimal bitmask into a string of relocation bits.",
-            "For each word in the record (at most ten), read the opcode and the address.",
+            "Convert each hexadecimal digit of the bitmask into four relocation bits.",
+            "For each word in the record (the record length divided by 3, at most ten), read the opcode and the address.",
             "If the matching relocation bit is 1, add the actual starting address to the address. Otherwise keep it unchanged.",
             "Write the current address and the opcode with the relocated address to RLOUT.txt, then add 3 to the current address.",
             "Repeat from step 4 until the end record E is read.",
             "Close the files, then open RLOUT.txt and print its contents.",
             "Stop.",
+        ],
+        output: "\n\n Enter the actual starting address : 4000\n\n\n The contents of output file(RLOUT.TXT) \n ----------------------------\n ADDRESS\tCONTENT\n ----------------------------\n4000\t\t144033\n4003\t\t485039\n4006\t\t104036\n4009\t\t284030\n400c\t\t304015\n400f\t\t485061\n4012\t\t3c4003\n4015\t\t20402a\n4018\t\t1c4039\n401b\t\t30402d\n6500\t\t1d4036\n6503\t\t485061\n6506\t\t184033\n6509\t\t4c1000\n650c\t\t801000\n650f\t\t601003\n\n----------------------------",
+        outputKind: "run",
+        result: "The relocating loader was implemented in C, and the object program was relocated to the given starting address and verified.",
+        fixes: [
+            {
+                file: "SS Programs/Relocating Loader/relocate.c",
+                note: "Hex digits 0 to 7 of the bitmask were not padded to four bits, so the relocation bits were misaligned. Each digit now gives four bits, the word count comes from the record length, the output pads the object code, and a few buffer overflows and a non-portable fcloseall call are fixed.",
+            },
+            {
+                file: "SS Programs/Relocating Loader/RLIN.txt",
+                note: "The second text record had length 15 hex (7 words) but only 6 words. Its length is now 12 hex.",
+            },
         ],
     },
     Exp17: {
@@ -640,7 +978,7 @@ export const records: LabRecords = {
         algorithm: [
             "Start.",
             "Open input.txt and optab.txt for reading, and symtab.txt, symtab1.txt and output.txt for reading and writing.",
-            "Read the first line. If the opcode is START, save the program name, set the starting address and set LOCCTR to it.",
+            "Read the first line. If the opcode is START, save the program name, read the operand as a hexadecimal starting address and set LOCCTR to it.",
             "Read the next line as label, opcode and operand.",
             "If the line has no label, search optab.txt for the opcode.",
             "If the opcode is found, save LOCCTR + 1 as the address of the operand field to be filled in later.",
@@ -655,6 +993,32 @@ export const records: LabRecords = {
             "For each fix-up entry in output.txt, print a text record T^address^02^value that fills in the forward reference.",
             "Print the end record E^starting address.",
             "Stop.",
+        ],
+        output: [
+            {
+                title: "Console output",
+                text: "H^COPY^1000^0c\nT^001000^0c^000000^230000\nT^1001^02^1006\nT^1004^02^1009\nE^001000",
+            },
+            {
+                title: "output.txt (generated)",
+                text: "00\t0000\n23\t0000\n1001\t1006\n1004\t1009",
+            },
+            {
+                title: "symtab.txt (generated)",
+                text: "ALPHA\t*\nBETA\t*",
+            },
+            {
+                title: "symtab1.txt (generated)",
+                text: "ALPHA\t1006\nBETA\t1009",
+            },
+        ],
+        outputKind: "run",
+        result: "The single-pass assembler was implemented in C, and the object program was generated and verified.",
+        fixes: [
+            {
+                file: "SS Programs/Single Pass Assembler/singlepass.c",
+                note: "A break in the BYTE and WORD branches ended the main loop early, and the BYTE string q was never null-terminated. The breaks are removed, q is terminated, BYTE length no longer counts the closing quote, and addresses and constants are handled in hexadecimal.",
+            },
         ],
     },
 };

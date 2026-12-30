@@ -8,12 +8,12 @@ void main()
         char m1[20],la[20],op[20],otp[20];
         f1=fopen("input.txt","r");
         f3=fopen("symtab.txt","w");
-        fscanf(f1,"%s%s%d",la,m1,&op1);
+        fscanf(f1,"%s%s%x",la,m1,&op1);
         if(strcmp(m1,"START")==0)
         {
                 sa=op1;
                 lc=sa;
-                printf("\t%s\t%s\t%d\n",la,m1,op1);
+                printf("\t%s\t%s\t%X\n",la,m1,op1);
         }
         else
         {
@@ -23,10 +23,10 @@ void main()
         while(!feof(f1))
         {
                 fscanf(f1,"%s",op);
-               printf("\n%d\t%s\t%s\t%s\n",lc,la,m1,op);
+               printf("\n%X\t%s\t%s\t%s\n",lc,la,m1,op);
                 if(strcmp(la,"-")!=0)
                 {
-                        fprintf(f3,"\n%d\t%s\n",lc,la);
+                        fprintf(f3,"\n%X\t%s\n",lc,la);
                 }
                 f2=fopen("optab.txt","r");
                 fscanf(f2,"%s%d",otp,&o);
@@ -71,7 +71,7 @@ void main()
                 }
                 if(strcmp(m1,"END")==0)
                 {
-                        printf("\nprogram length= %d\n",lc-sa);
+                        printf("\nprogram length= %X\n",lc-sa);
                 }
                 fclose(f1);
                 fclose(f3);

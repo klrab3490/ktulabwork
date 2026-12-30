@@ -24,6 +24,7 @@ int main() {
     while (!feof(ftab)) {
       if (strcmp(mne, opmne) == 0) {
         fclose(ftab);
+        rewind(fsym);
         fscanf(fsym, "%s%s", symadd, symtab);
         while (!feof(fsym)) {
           if (strcmp(operand, symtab) == 0) {
@@ -38,11 +39,11 @@ int main() {
     }
     if ((strcmp(mne, "BYTE") == 0) || (strcmp(mne, "WORD") == 0)) {
       if (strcmp(mne, "WORD") == 0)
-        printf("0000%s^", operand);
+        printf("%06X^", atoi(operand));
       else {
         len = strlen(operand);
-        for (i = 2; i < len; i++) {
-          printf("%d", operand[i]);
+        for (i = 2; i < len - 1; i++) {
+          printf("%X", operand[i]);
         }
         printf("^");
       }

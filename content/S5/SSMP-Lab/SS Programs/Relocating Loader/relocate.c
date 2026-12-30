@@ -5,11 +5,12 @@
 
 void convert(char h[12]);
 char bitmask[12];
-char bit[12] = {
+char bit[13] = {
   0
 };
 void main() {
-  char add[6], length[10], input[10], binary[12], relocbit, ch, pn[5];
+  char add[7], length[10], input[10], binary[12], relocbit, pn[5];
+  int ch;
   int start, inp, len, i, address, opcode, addr, actualadd, tlen;
   FILE * fp1, * fp2;
 
@@ -34,7 +35,7 @@ void main() {
       fscanf(fp1, "%s", bitmask);
       address += start;
       convert(bitmask);
-      len = strlen(bit);
+      len = tlen / 3;
       if (len >= 11)
         len = 10;
       for (i = 0; i < len; i++) {
@@ -45,14 +46,15 @@ void main() {
           actualadd = addr;
         else
           actualadd = addr + start;
-        fprintf(fp2, "%x\t\t%x%x\n", address, opcode, actualadd);
+        fprintf(fp2, "%x\t\t%02x%04x\n", address, opcode, actualadd);
         address += 3;
       }
       fscanf(fp1, "%s", input);
     }
   }
   fprintf(fp2, "\n----------------------------\n");
-  fcloseall();
+  fclose(fp1);
+  fclose(fp2);
   printf("\n\n The contents of output file(RLOUT.TXT) \n");
   fp2 = fopen("RLOUT.txt", "r");
   ch = fgetc(fp2);
@@ -70,28 +72,28 @@ void convert(char h[12]) {
   for (i = 0; i < l; i++) {
     switch (h[i]) {
     case '0':
-      strcat(bit, "0");
+      strcat(bit, "0000");
       break;
     case '1':
-      strcat(bit, "1");
+      strcat(bit, "0001");
       break;
     case '2':
-      strcat(bit, "10");
+      strcat(bit, "0010");
       break;
     case '3':
-      strcat(bit, "11");
+      strcat(bit, "0011");
       break;
     case '4':
-      strcat(bit, "100");
+      strcat(bit, "0100");
       break;
     case '5':
-      strcat(bit, "101");
+      strcat(bit, "0101");
       break;
     case '6':
-      strcat(bit, "110");
+      strcat(bit, "0110");
       break;
     case '7':
-      strcat(bit, "111");
+      strcat(bit, "0111");
       break;
     case '8':
       strcat(bit, "1000");

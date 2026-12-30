@@ -1,14 +1,10 @@
 #include<stdio.h>
-int allocated[20][20], max[20][20], need[20][20], done[20], available[10], cVector[10], np, nr, sequence[20], sp=0;
+int allocated[20][20], max[20][20], need[20][20], done[20], available[10], np, nr, sequence[20], sp=0;
 void input(){
 	printf("\n Enter no. of Processes: ");
 	scanf("%d", &np);
 	printf("\n Enter no. of Resources: ");
 	scanf("%d", &nr);
-	printf("\n Enter claim vector: ");
-	for(int i=0; i<nr; i++){
-		scanf("%d", &cVector[i]);
-	}
 	printf("\n Enter Allocated resource table: \n");
 	for(int i=0; i<np; i++){
 		for(int j=0; j<nr; j++){
@@ -58,6 +54,7 @@ void printAvailable(){
 	}
 }
 void bankersAlgo(){
+	int progress=0;
 	for(int i=0; i<np; i++){
 		int temp=0;
 		for(int j=0; j<nr; j++){
@@ -67,6 +64,7 @@ void bankersAlgo(){
 				temp++;
 				if(temp == nr){
 					done[i] = 1;
+					progress = 1;
 					printAvailable();
 					printf("\n Process %d is executing \n Process is in safe state", i);
 					
@@ -83,7 +81,12 @@ void bankersAlgo(){
 	}
 	for(int i=0; i<np; i++){
 		if(done[i] == 0){
+			if(progress == 0){
+				printf("\n No process can execute. The system is in an unsafe state\n");
+				return;
+			}
 			bankersAlgo();
+			break;
 		}
 	}
 }

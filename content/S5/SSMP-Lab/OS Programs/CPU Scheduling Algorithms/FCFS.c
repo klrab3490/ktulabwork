@@ -35,6 +35,9 @@ void sort(){
 }
 void fcfs(){
 	for(int i=0; i<n; i++){
+		if(time < arrival[i]){
+			time = arrival[i];
+		}
 		waiting[i]=time-arrival[i];
 		time = time+sorted[i];
 		turnaround[i]=sorted[i]+waiting[i];
@@ -53,7 +56,7 @@ void Avg(){
 	avgT=sum/n;
 }
 void print(){
-	int flag[30];
+	int flag[30] = {0};
 	printf("\tProcess \t Arrival Time \t Burst Time \t Waiting Time \t Turn Around Time");
 	for(int i=0; i<n; i++){
 		

@@ -35,7 +35,7 @@ void fifo(){
 void print(){
 	printf("\n  No. of Page Faults: %d \n No. of Page hits: %d \n", pageFaults, hit);
 	printf(" Final Frame Status: \n");
-	for(int i=nf; i>0; i--){
+	for(int i=nf-1; i>=0; i--){
 		printf("%d \n", frame[i]);
 	}
 }

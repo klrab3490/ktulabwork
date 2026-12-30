@@ -8,7 +8,7 @@ char *my_itoa(int num, char *str)
     {
         return NULL;
     }
-    sprintf(str, "%d", num);
+    sprintf(str, "%X", num);
     return str;
 }
 
@@ -27,7 +27,7 @@ void main()
     fscanf(f1, "%s%s%s", la, mne, opnd);
     if (strcmp(mne, "START") == 0)
     {
-        sa = atoi(opnd);
+        sa = (int)strtol(opnd, NULL, 16);
         strcpy(name, la);
         lc = sa;
     }
@@ -79,14 +79,15 @@ void main()
             {
                 strcpy(s2, "-");
                 len = strlen(opnd);
-                lc = lc + len - 2;
-                for (k = 2; k < len; k++)
+                lc = lc + len - 3;
+                l = 0;
+                for (k = 2; k < len - 1; k++)
                 {
                     q[l] = opnd[k];
                     l = l + 1;
                 }
+                q[l] = '\0';
                 fprintf(f5, "%s\t%s\n", q, s2);
-                break;
             }
             else if (strcmp(mne, "RESB") == 0)
                 lc = lc + atoi(opnd);
@@ -95,7 +96,6 @@ void main()
                 strcpy(s3, "#");
                 lc = lc + 3;
                 fprintf(f5, "%s\t%s\n", opnd, s3);
-                break;
             }
         }
 
@@ -104,9 +104,9 @@ void main()
     }
     fseek(f5, SEEK_SET, 0);
     pgmlen = lc - sa;
-    printf("H^%s^%d^0%x\n", name, sa, pgmlen);
+    printf("H^%s^%X^0%x\n", name, sa, pgmlen);
     printf("T^");
-    printf("00%d^0%x", sa, pgmlen);
+    printf("00%X^0%x", sa, pgmlen);
     fscanf(f5, "%s%s", obj1, obj2);
     while (!feof(f5))
     {
@@ -117,12 +117,12 @@ void main()
             printf("^");
             len1 = strlen(obj1);
             for (k = 0; k < len1; k++)
-                printf("%d", obj1[k]);
+                printf("%X", obj1[k]);
         }
         else if (strcmp(obj2, "#") == 0)
         {
             printf("^");
-            printf("%s", obj1);
+            printf("%06X", atoi(obj1));
         }
         fscanf(f5, "%s%s", obj1, obj2);
     }
@@ -143,5 +143,5 @@ void main()
         }
         fscanf(f5, "%s%s", obj1, obj2);
     }
-    printf("\nE^00%d", sa);
+    printf("\nE^00%X", sa);
 }
