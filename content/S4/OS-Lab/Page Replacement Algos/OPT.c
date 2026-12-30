@@ -38,7 +38,6 @@ void opt(){
 		for(int j=0; j<nf; j++){
 			if(frame[j] == refString[i]){
 				flag=1;
-				done++;
 				hit++;
 				printFrm(refString[i], 1);
 				break;

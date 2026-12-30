@@ -26,10 +26,13 @@ void printAllocTable(){
 	}
 }
 void showAlloc(){
-	int fn;
+	int fn=0;
 	printf("\nEnter file name (0 for exit ): ");
 	scanf("%d", &fn);
-	if(fn!=0){	
+	if(fn<0 || fn>n){
+		printf("\nInvalid file name");
+		showAlloc();
+	}else if(fn!=0){	
 		printf("\nFile name is: %d", fn);
 		printf("\nLength is: %d", len[fn-1]);
 		printf("\nIndex is: %d", Idx[fn-1]);

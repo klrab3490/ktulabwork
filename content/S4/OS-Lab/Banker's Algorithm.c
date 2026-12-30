@@ -58,6 +58,7 @@ void printAvailable(){
 	}
 }
 void bankersAlgo(){
+	int progress=0;
 	for(int i=0; i<np; i++){
 		int temp=0;
 		for(int j=0; j<nr; j++){
@@ -67,6 +68,7 @@ void bankersAlgo(){
 				temp++;
 				if(temp == nr){
 					done[i] = 1;
+					progress=1;
 					printAvailable();
 					printf("\n Process %d is executing \n Process is in safe state", i);
 					
@@ -83,7 +85,12 @@ void bankersAlgo(){
 	}
 	for(int i=0; i<np; i++){
 		if(done[i] == 0){
+			if(!progress){
+				printf("\n System is in unsafe state \n");
+				return;
+			}
 			bankersAlgo();
+			return;
 		}
 	}
 }

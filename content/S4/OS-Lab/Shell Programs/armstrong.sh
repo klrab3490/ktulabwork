@@ -1,6 +1,6 @@
 echo "Enter a number: "
 read num
-copy=num
+copy=$num
 sum=0
 n=0
 while((copy != 0))

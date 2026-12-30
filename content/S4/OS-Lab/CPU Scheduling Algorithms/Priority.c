@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int burst[20], n, waiting[20], turnaround[20], priority[20], sorted[20], time = 0;
+int burst[20], n, waiting[20], turnaround[20], priority[20], sorted[20], pid[20], time = 0;
 void input() {
   printf("Enter No. of Processes: ");
   scanf("%d", & n);
@@ -23,22 +23,14 @@ void calculateTurnAround() {
   }
 }
 void printTable() {
-  int flag[n+1];
   printf("\tProcess\t\tPriority\tBurst Time\tWaiting Time\tTurn Around Time\n");
   for (int i = 0; i < n; i++) {
-    for (int j = 0; j < n; j++) {
-      if (burst[j] == sorted[i] && flag[j] != 1) {
-
-        printf("\tP%d\t\t%d", j + 1, priority[i]);
-        flag[j] = 1;
-        break;
-      }
-    }
+    printf("\tP%d\t\t%d", pid[i], priority[i]);
     printf("\t\t%d\t\t%d\t\t%d \n", sorted[i], waiting[i], turnaround[i]);
   }
 }
-int calcAverage(int a[20]) {
-  int sum = 0, avg;
+float calcAverage(int a[20]) {
+  float sum = 0, avg;
   for (int i = 0; i < n; i++) {
     sum = sum + a[i];
   }
@@ -48,6 +40,7 @@ int calcAverage(int a[20]) {
 void copyArray() {
   for (int i = 0; i < n; i++) {
     sorted[i] = burst[i];
+    pid[i] = i + 1;
   }
 }
 void sort() {
@@ -61,6 +54,9 @@ void sort() {
         temp = sorted[j];
         sorted[j] = sorted[i];
         sorted[i] = temp;
+        temp = pid[j];
+        pid[j] = pid[i];
+        pid[i] = temp;
       }
     }
   }
@@ -73,6 +69,6 @@ void main() {
   calculateWaiting();
   calculateTurnAround();
   printTable();
-  printf("\nAverage Waiting Time is: %d", calcAverage(waiting));
-  printf("\nAverage Turn Around Time is: %d \n", calcAverage(turnaround));
+  printf("\nAverage Waiting Time is: %f", calcAverage(waiting));
+  printf("\nAverage Turn Around Time is: %f \n", calcAverage(turnaround));
 }

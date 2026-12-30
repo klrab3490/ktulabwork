@@ -26,8 +26,8 @@ void printTable() {
     printf("\tP%d\t\t%d\t\t%d\t\t%d \n", i + 1, burst[i], waiting[i], turnaround[i]);
   }
 }
-int calcAverage(int a[20]) {
-  int sum = 0, avg;
+float calcAverage(int a[20]) {
+  float sum = 0, avg;
   for (int i = 0; i < n; i++) {
     sum = sum + a[i];
   }
@@ -58,8 +58,8 @@ void main() {
   calculateWaiting();
   calculateTurnAround();
   printTable();
-  printf("\nAverage Waiting Time is: %d", calcAverage(waiting));
-  printf("\nAverage Turn Around Time is: %d \n", calcAverage(turnaround));
+  printf("\nAverage Waiting Time is: %f", calcAverage(waiting));
+  printf("\nAverage Turn Around Time is: %f \n", calcAverage(turnaround));
   printf("\nGantt Chart: \n");
   ganttChart();
 }

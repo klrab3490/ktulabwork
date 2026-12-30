@@ -11,9 +11,18 @@ export const records: LabRecords = {
             "For each process in the order of input, set its waiting time = time and then add its burst time to time.",
             "For each process, compute turnaround time = waiting time + burst time.",
             "Print a table of process, burst time, waiting time and turnaround time.",
-            "Compute the average waiting time and average turnaround time by dividing each total by n, and print them.",
+            "Compute the average waiting time and average turnaround time as real numbers by dividing each total by n, and print them.",
             "Print the Gantt chart, drawing one box per process in input order with width proportional to its burst time.",
             "Stop.",
+        ],
+        output: "Enter No. of Processes: 3\nEnter Burst time for P1: 24\nEnter Burst time for P2: 3\nEnter Burst time for P3: 3\n\tProcess\t\tBurst Time\tWaiting Time\tTurn Around Time\n\tP1\t\t24\t\t0\t\t24 \n\tP2\t\t3\t\t24\t\t27 \n\tP3\t\t3\t\t27\t\t30 \n\nAverage Waiting Time is: 17.000000\nAverage Turn Around Time is: 27.000000 \n\nGantt Chart: \n+------------------------------------+-----+-----+\n+            P1                      + P2  + P3  +\n+------------------------------------+-----+-----+",
+        outputKind: "run",
+        result: "The FCFS CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
+        fixes: [
+            {
+                file: "CPU Scheduling Algorithms/FCFS.c",
+                note: "The averages were computed with integer division, so they were cut down to whole numbers. They are now computed and printed as floating point values.",
+            },
         ],
     },
     Exp1b: {
@@ -27,9 +36,18 @@ export const records: LabRecords = {
             "Set time = 0.",
             "For each burst time in sorted order, set its waiting time = time and then add the burst time to time.",
             "For each process, compute turnaround time = waiting time + burst time.",
-            "For each entry in sorted order, find the matching process by its burst time and print the process, burst time, waiting time and turnaround time.",
-            "Compute the average waiting time and average turnaround time by dividing each total by n, and print them.",
+            "For each entry in sorted order, find the first process with that burst time that has not been printed yet and print the process, burst time, waiting time and turnaround time.",
+            "Compute the average waiting time and average turnaround time as real numbers by dividing each total by n, and print them.",
             "Stop.",
+        ],
+        output: "Enter No. of Processes: 4\nEnter Burst time for P1: 6\nEnter Burst time for P2: 8\nEnter Burst time for P3: 7\nEnter Burst time for P4: 3\n\tProcess\t\tBurst Time\tWaiting Time\tTurn Around Time\n\tP4\t\t3\t\t0\t\t3 \n\tP1\t\t6\t\t3\t\t9 \n\tP3\t\t7\t\t9\t\t16 \n\tP2\t\t8\t\t16\t\t24 \n\nAverage Waiting Time is: 7.000000\nAverage Turn Around Time is: 13.000000 ",
+        outputKind: "run",
+        result: "The SJF CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
+        fixes: [
+            {
+                file: "CPU Scheduling Algorithms/SJF.c",
+                note: "The averages were computed with integer division, so they were cut down to whole numbers, and are now floating point. The flag array used to match processes in the table was never cleared, so it is now set to 0 before use.",
+            },
         ],
     },
     Exp1c: {
@@ -38,14 +56,23 @@ export const records: LabRecords = {
             "Start.",
             "Read the number of processes n.",
             "Read the burst time and priority of each process P1 to Pn.",
-            "Copy the burst times into an array sorted.",
-            "Sort the processes in ascending order of priority number, swapping the priority and burst time together.",
+            "Copy the burst times into an array sorted and the process numbers into an array pid.",
+            "Sort the processes in ascending order of priority number, swapping the priority, burst time and process number together.",
             "Set time = 0.",
             "For each process in sorted order, set its waiting time = time and then add its burst time to time.",
             "For each process, compute turnaround time = waiting time + burst time.",
             "Print a table of process, priority, burst time, waiting time and turnaround time in the order of execution.",
-            "Compute the average waiting time and average turnaround time by dividing each total by n, and print them.",
+            "Compute the average waiting time and average turnaround time as real numbers by dividing each total by n, and print them.",
             "Stop.",
+        ],
+        output: "Enter No. of Processes: 5\nEnter Burst time for P1: 10\nEnter Priority for P1: 3\nEnter Burst time for P2: 1\nEnter Priority for P2: 1\nEnter Burst time for P3: 2\nEnter Priority for P3: 4\nEnter Burst time for P4: 1\nEnter Priority for P4: 5\nEnter Burst time for P5: 5\nEnter Priority for P5: 2\n\tProcess\t\tPriority\tBurst Time\tWaiting Time\tTurn Around Time\n\tP2\t\t1\t\t1\t\t0\t\t1 \n\tP5\t\t2\t\t5\t\t1\t\t6 \n\tP1\t\t3\t\t10\t\t6\t\t16 \n\tP3\t\t4\t\t2\t\t16\t\t18 \n\tP4\t\t5\t\t1\t\t18\t\t19 \n\nAverage Waiting Time is: 8.200000\nAverage Turn Around Time is: 12.000000 ",
+        outputKind: "run",
+        result: "The priority CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
+        fixes: [
+            {
+                file: "CPU Scheduling Algorithms/Priority.c",
+                note: "The table found each process by matching burst times, so two processes with the same burst time could be shown under the wrong name. A pid array is now sorted along with the priorities and printed instead, and the averages are now floating point instead of integer division.",
+            },
         ],
     },
     Exp1d: {
@@ -66,6 +93,9 @@ export const records: LabRecords = {
             "Compute the average waiting time and average turnaround time as real numbers and print them.",
             "Stop.",
         ],
+        output: "Enter Time Quantum: 4\nEnter No. of Processes: 3\nEnter Burst time for P1: 24\nEnter Burst time for P2: 3\nEnter Burst time for P3: 3\n\tProcess\t\tBurst Time\tWaiting Time\tTurn Around Time\n\tP1\t\t24\t\t6\t\t30 \n\tP2\t\t3\t\t4\t\t7 \n\tP3\t\t3\t\t7\t\t10 \n\nAverage Waiting Time is: 5.666667\nAverage Turn Around Time is: 15.666667 ",
+        outputKind: "run",
+        result: "The round robin CPU scheduling algorithm was implemented in C, and the average waiting time and turnaround time were computed and verified.",
     },
     Exp2a: {
         aim: "To write a C program to simulate the first fit contiguous memory allocation technique.",
@@ -81,6 +111,9 @@ export const records: LabRecords = {
             "Print each hole with its actual size and the space still available.",
             "Stop.",
         ],
+        output: "Enter no. of Processes: 4\nEnter size of Process 1: 212\nEnter size of Process 2: 417\nEnter size of Process 3: 112\nEnter size of Process 4: 426\nEnter no. of Holes: 5\nEnter size of Hole 1: 100\nEnter size of Hole 2: 500\nEnter size of Hole 3: 200\nEnter size of Hole 4: 300\nEnter size of Hole 5: 600\n\tProcess\t\tSize\t\tHole\n\tP1\t\t212\t\tH2 \n\tP2\t\t417\t\tH5 \n\tP3\t\t112\t\tH2 \n\tP4\t\t426\t\tNot Allocated \n\n\n\tHole\t\tActual\t\tAvailable\n\tH1\t\t100\t\t100 \n\tH2\t\t500\t\t176 \n\tH3\t\t200\t\t200 \n\tH4\t\t300\t\t300 \n\tH5\t\t600\t\t183 ",
+        outputKind: "run",
+        result: "The first fit contiguous memory allocation technique was implemented in C, and the allocation of processes to holes was verified.",
     },
     Exp2b: {
         aim: "To write a C program to simulate the best fit contiguous memory allocation technique.",
@@ -96,6 +129,9 @@ export const records: LabRecords = {
             "Print each hole with its actual size and the space still available.",
             "Stop.",
         ],
+        output: "Enter no. of Processes: 4\nEnter size of Process 1: 212\nEnter size of Process 2: 417\nEnter size of Process 3: 112\nEnter size of Process 4: 426\nEnter no. of Holes: 5\nEnter size of Hole 1: 100\nEnter size of Hole 2: 500\nEnter size of Hole 3: 200\nEnter size of Hole 4: 300\nEnter size of Hole 5: 600\n\tProcess\t\tSize\t\tHole\n\tP1\t\t212\t\tH4 \n\tP2\t\t417\t\tH2 \n\tP3\t\t112\t\tH3 \n\tP4\t\t426\t\tH5 \n\n\n\tHole\t\tActual\t\tAvailable\n\tH1\t\t100\t\t100 \n\tH2\t\t500\t\t83 \n\tH3\t\t200\t\t88 \n\tH4\t\t300\t\t88 \n\tH5\t\t600\t\t174 ",
+        outputKind: "run",
+        result: "The best fit contiguous memory allocation technique was implemented in C, and the allocation of processes to holes was verified.",
     },
     Exp2c: {
         aim: "To write a C program to simulate the worst fit contiguous memory allocation technique.",
@@ -111,6 +147,9 @@ export const records: LabRecords = {
             "Print each hole with its actual size and the space still available.",
             "Stop.",
         ],
+        output: "Enter no. of Processes: 4\nEnter size of Process 1: 212\nEnter size of Process 2: 417\nEnter size of Process 3: 112\nEnter size of Process 4: 426\nEnter no. of Holes: 5\nEnter size of Hole 1: 100\nEnter size of Hole 2: 500\nEnter size of Hole 3: 200\nEnter size of Hole 4: 300\nEnter size of Hole 5: 600\n\tProcess\t\tSize\t\tHole\n\tP1\t\t212\t\tH5 \n\tP2\t\t417\t\tH2 \n\tP3\t\t112\t\tH5 \n\tP4\t\t426\t\tNot Allocated \n\n\n\tHole\t\tActual\t\tAvailable\n\tH1\t\t100\t\t100 \n\tH2\t\t500\t\t83 \n\tH3\t\t200\t\t200 \n\tH4\t\t300\t\t300 \n\tH5\t\t600\t\t276 ",
+        outputKind: "run",
+        result: "The worst fit contiguous memory allocation technique was implemented in C, and the allocation of processes to holes was verified.",
     },
     Exp3: {
         aim: "To write shell scripts to perform basic programming tasks such as checking even or odd, finding the largest number, factorial, Fibonacci series, sum of digits, Armstrong number and sorting.",
@@ -220,6 +259,60 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "Hello world (hello.sh)",
+                text: "Hello World",
+            },
+            {
+                title: "Even or odd (evenodd.sh)",
+                text: "Enter a number to check whether a number is odd or even: \n7\nOdd Number",
+            },
+            {
+                title: "Largest of n numbers (largest.sh)",
+                text: "Enter the length of array: \n5\n12\n45\n7\n33\n9\nLargest is 45",
+            },
+            {
+                title: "Swap two numbers (swap.sh)",
+                text: "Enter a: \n10\nEnter b: \n20\nBefore Swap: \na=10 b=20\nAfter Swap: \na=20 b=10",
+            },
+            {
+                title: "Sum of first n numbers (sumofn.sh)",
+                text: "Enter the no. of numbers\n10\nSum is:  55",
+            },
+            {
+                title: "Factorial (factorial.sh)",
+                text: "Enter the no.\n5\nFactorial is:  120",
+            },
+            {
+                title: "Fibonacci series (fibonacci.sh)",
+                text: "Enter length of Fibonacci Series: \n7\nThe Fibonacci series is : \n0 \n1 \n1 \n2 \n3 \n5 \n8 ",
+            },
+            {
+                title: "Sum of digits (sumofdigits.sh)",
+                text: "Enter a number: \n1234\n10",
+            },
+            {
+                title: "Armstrong number (armstrong.sh)",
+                text: "Enter a number: \n153\nArmstrong Number",
+            },
+            {
+                title: "Sort an array (sort.sh)",
+                text: "Enter the length of array: \n5\nEnter array elements\n34\n12\n5\n27\n8\nAfter Sorting\n5\n8\n12\n27\n34",
+            },
+        ],
+        outputKind: "run",
+        result: "The shell scripts for the basic programming tasks were written and executed successfully, and the outputs were verified.",
+        fixes: [
+            {
+                file: "Shell Programs/armstrong.sh",
+                note: "copy=num stored the text num instead of the value, and only worked because bash looks the name up again in arithmetic. It is now copy=$num.",
+            },
+            {
+                file: "Shell Programs/sumofdigits.sh",
+                note: "num=$num/10 built a growing text expression such as 1234/10/10 instead of dividing. It now uses arithmetic expansion, num=$((num/10)).",
+            },
+        ],
     },
     Exp4a: {
         aim: "To write a C program to simulate the FIFO page replacement algorithm and find the number of page faults.",
@@ -234,6 +327,15 @@ export const records: LabRecords = {
             "Print the number of page faults and page hits.",
             "Print the final contents of the frames.",
             "Stop.",
+        ],
+        output: "Enter no. of Reference Strings: 20\nEnter Reference String sizes:7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1\nEnter no. of Frames: 3\n\n  No. of Page Faults: 15 \n No. of Page hits: 5 \n Final Frame Status: \n1 \n0 \n7 ",
+        outputKind: "run",
+        result: "The FIFO page replacement algorithm was implemented in C, and the number of page faults was found and verified.",
+        fixes: [
+            {
+                file: "Page Replacement Algos/FIFO.c",
+                note: "The final frame printout ran from frame[nf] down to frame[1], printing one slot past the end and skipping frame[0]. It now runs from frame[nf-1] down to frame[0].",
+            },
         ],
     },
     Exp4b: {
@@ -252,6 +354,15 @@ export const records: LabRecords = {
             "Print the number of page faults and page hits.",
             "Print the final contents of the frames.",
             "Stop.",
+        ],
+        output: "Enter no. of Reference Strings: 20\nEnter Reference String sizes:7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1\nEnter no. of Frames: 3\n\n\t7\t\t-1\t-1\t7\n\t0\t\t-1\t0\t7\n\t1\t\t1\t0\t7\n\t2\t\t1\t0\t2\n\t0\t\tHIT\n\t3\t\t3\t0\t2\n\t0\t\tHIT\n\t4\t\t3\t0\t4\n\t2\t\t2\t0\t4\n\t3\t\t2\t3\t4\n\t0\t\t2\t3\t0\n\t3\t\tHIT\n\t2\t\tHIT\n\t1\t\t2\t3\t1\n\t2\t\tHIT\n\t0\t\t2\t0\t1\n\t1\t\tHIT\n\t7\t\t7\t0\t1\n\t0\t\tHIT\n\t1\t\tHIT\n No. of Page Faults: 12 \n No. of Page hits: 8 \n Final Frame Status: \n7 \n0 \n1 ",
+        outputKind: "run",
+        result: "The LRU page replacement algorithm was implemented in C, and the number of page faults was found and verified.",
+        fixes: [
+            {
+                file: "Page Replacement Algos/LRU.c",
+                note: "done was also incremented on a hit, so a hit before all frames were full made the program start replacing pages while frames were still empty. done now counts only page faults.",
+            },
         ],
     },
     Exp4c: {
@@ -272,6 +383,15 @@ export const records: LabRecords = {
             "Print the final contents of the frames.",
             "Stop.",
         ],
+        output: "Enter no. of Reference Strings: 20\nEnter Reference String sizes:7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1\nEnter no. of Frames: 3\n\n\t7\t\t-1\t-1\t7\n\t0\t\t-1\t0\t7\n\t1\t\t1\t0\t7\n\t2\t\t1\t0\t2\n\t0\t\tHIT\n\t3\t\t3\t0\t2\n\t0\t\tHIT\n\t4\t\t3\t4\t2\n\t2\t\tHIT\n\t3\t\tHIT\n\t0\t\t3\t0\t2\n\t3\t\tHIT\n\t2\t\tHIT\n\t1\t\t1\t0\t2\n\t2\t\tHIT\n\t0\t\tHIT\n\t1\t\tHIT\n\t7\t\t1\t0\t7\n\t0\t\tHIT\n\t1\t\tHIT\n No. of Page Faults: 9 \n No. of Page hits: 11 \n Final Frame Status: \n1 \n0 \n7 ",
+        outputKind: "run",
+        result: "The optimal page replacement algorithm was implemented in C, and the number of page faults was found and verified.",
+        fixes: [
+            {
+                file: "Page Replacement Algos/OPT.c",
+                note: "done was also incremented on a hit, so a hit before all frames were full made the program start replacing pages while frames were still empty. done now counts only page faults.",
+            },
+        ],
     },
     Exp5a: {
         aim: "To write a C program to simulate the FCFS disk scheduling algorithm and find the total head movement.",
@@ -285,6 +405,9 @@ export const records: LabRecords = {
             "Print the seek sequence, starting from the initial head position followed by the requests in order.",
             "Stop.",
         ],
+        output: "Enter no. of Requests: 8\nEnter Requests Sequence: 98 183 37 122 14 124 65 67\nEnter Initial head position: 53\nTotal seek distance is 640\n Seek Movement sequece:53-> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67 ",
+        outputKind: "run",
+        result: "The FCFS disk scheduling algorithm was implemented in C, and the total head movement was found and verified.",
     },
     Exp5b: {
         aim: "To write a C program to simulate the SCAN disk scheduling algorithm and find the total head movement.",
@@ -293,14 +416,23 @@ export const records: LabRecords = {
             "Read the cylinder size, the number of requests and the request sequence.",
             "Read the initial head position pos and the direction (0 towards the beginning, 1 towards the end).",
             "Sort the requests in ascending order and set dist = 0.",
-            "If the direction is 0, serve every request below pos in descending order, adding |pos - request| to dist and setting pos = request each time.",
+            "If the direction is 0, serve every request at or below pos in descending order, adding |pos - request| to dist and setting pos = request each time.",
             "Move the head to cylinder 0, add pos to dist and set pos = 0.",
             "Then serve the remaining requests in ascending order, adding the head movement to dist.",
-            "If the direction is 1, serve every request above pos in ascending order, adding the head movement to dist.",
+            "If the direction is 1, serve every request at or above pos in ascending order, adding the head movement to dist.",
             "Move the head to the last cylinder (size - 1), add the distance to dist and set pos = size - 1.",
             "Then serve the remaining requests in descending order, adding the head movement to dist.",
             "Print the total seek distance dist and the seek sequence from the initial head position.",
             "Stop.",
+        ],
+        output: "Enter size of cylinder: 200\nEnter no. of Requests: 8\nEnter Requests Sequence: 98 183 37 122 14 124 65 67\nEnter Initial head position: 53\nInput Direction: (0 to beginning / 1 to end track): 0\nTotal seek distance is 236\n Seek Movement sequece:53-> 37 -> 14 -> 0 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 ",
+        outputKind: "run",
+        result: "The SCAN disk scheduling algorithm was implemented in C, and the total head movement was found and verified.",
+        fixes: [
+            {
+                file: "Disk Scheduling Algos/SCAN.c",
+                note: "A request exactly at the starting head position was skipped in the first sweep and served only on the way back. The first sweep now uses <= and >= so it is served immediately.",
+            },
         ],
     },
     Exp5c: {
@@ -310,14 +442,23 @@ export const records: LabRecords = {
             "Read the cylinder size, the number of requests and the request sequence.",
             "Read the initial head position pos and the direction (0 towards the beginning, 1 towards the end).",
             "Sort the requests in ascending order and set dist = 0.",
-            "If the direction is 0, serve every request below pos in descending order, adding |pos - request| to dist and setting pos = request each time.",
+            "If the direction is 0, serve every request at or below pos in descending order, adding |pos - request| to dist and setting pos = request each time.",
             "Move the head to cylinder 0, then jump to the last cylinder (size - 1), adding both movements to dist.",
             "Then serve the remaining requests in descending order, adding the head movement to dist.",
-            "If the direction is 1, serve every request above pos in ascending order, adding the head movement to dist.",
+            "If the direction is 1, serve every request at or above pos in ascending order, adding the head movement to dist.",
             "Move the head to the last cylinder (size - 1), then jump to cylinder 0, adding both movements to dist.",
             "Then serve the remaining requests in ascending order, adding the head movement to dist.",
             "Print the total seek distance dist and the seek sequence from the initial head position.",
             "Stop.",
+        ],
+        output: "Enter size of cylinder: 200\nEnter no. of Requests: 8\nEnter Requests Sequence: 98 183 37 122 14 124 65 67\nEnter Initial head position: 53\nInput Direction: (0 to beginning / 1 to end track): 1\nTotal seek distance is 382\n Seek Movement sequece:53-> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 0 -> 14 -> 37 ",
+        outputKind: "run",
+        result: "The C-SCAN disk scheduling algorithm was implemented in C, and the total head movement was found and verified.",
+        fixes: [
+            {
+                file: "Disk Scheduling Algos/CSCAN.c",
+                note: "A request exactly at the starting head position was skipped in the first sweep and served only after the jump. The first sweep now uses <= and >= so it is served immediately.",
+            },
         ],
     },
     Exp6: {
@@ -332,9 +473,19 @@ export const records: LabRecords = {
             "For each unfinished process i, check whether need[i][j] <= available[j] for every resource j.",
             "If so, mark process i as finished, print the available vector, print that process i is executing in a safe state and append i to the safe sequence.",
             "Release the resources of process i by adding allocated[i][j] to available[j] for every resource j, and print the safe sequence so far.",
-            "Repeat from step 7 while any process remains unfinished.",
+            "If any process remains unfinished and at least one process finished in this pass, repeat from step 7.",
+            "If any process remains unfinished and no process finished in this pass, print that the system is in an unsafe state.",
             "Print the final available vector.",
             "Stop.",
+        ],
+        output: "\n Enter no. of Processes: 5\n\n Enter no. of Resources: 3\n\n Enter claim vector: 10 5 7\n\n Enter Allocated resource table: \n0 1 0\n2 0 0\n3 0 2\n2 1 1\n0 0 2\n\n Enter maximum claim table: \n7 5 3\n3 2 2\n9 0 2\n2 2 2\n4 3 3\n\n Enter available resources: 3 3 2\n\n Need Table is : \n7 \t4 \t3 \t\n1 \t2 \t2 \t\n6 \t0 \t0 \t\n0 \t1 \t1 \t\n4 \t3 \t1 \t\n\n Available vector: 3\t3\t2\t\n Process 1 is executing \n Process is in safe state\n Safe state sequence is :P1\t\n Available vector: 5\t3\t2\t\n Process 3 is executing \n Process is in safe state\n Safe state sequence is :P1\tP3\t\n Available vector: 7\t4\t3\t\n Process 4 is executing \n Process is in safe state\n Safe state sequence is :P1\tP3\tP4\t\n Available vector: 7\t4\t5\t\n Process 0 is executing \n Process is in safe state\n Safe state sequence is :P1\tP3\tP4\tP0\t\n Available vector: 7\t5\t5\t\n Process 2 is executing \n Process is in safe state\n Safe state sequence is :P1\tP3\tP4\tP0\tP2\t\n Available vector: 10\t5\t7\t",
+        outputKind: "run",
+        result: "The Banker's algorithm for deadlock avoidance was implemented in C, and a safe sequence was found and verified.",
+        fixes: [
+            {
+                file: "Banker's Algorithm.c",
+                note: "In an unsafe state no process could ever finish, so the function called itself forever. It now stops and prints that the system is in an unsafe state when a pass finishes no process.",
+            },
         ],
     },
     Exp7a: {
@@ -345,10 +496,20 @@ export const records: LabRecords = {
             "For each file, read its starting block and the number of blocks it occupies.",
             "Print the allocation table of file number, start block and length.",
             "Read a file number fn, where 0 means exit.",
+            "If fn is less than 0 or greater than n, print \"Invalid file name\" and repeat from step 5.",
             "If fn = 0, terminate the program.",
             "Otherwise, print the file number, its length and the blocks it occupies, from start block to start block + length - 1.",
             "Repeat from step 5.",
             "Stop.",
+        ],
+        output: "Enter no. of Files: 3\n\nEnter starting block of file 1: 2\n\nEnter no. of blocks occupied by file 1: 3\n\nEnter starting block of file 2: 9\n\nEnter no. of blocks occupied by file 2: 4\n\nEnter starting block of file 3: 14\n\nEnter no. of blocks occupied by file 3: 2\n\n\nFile Name\t\t Start Block\t\t Length\n1\t\t\t 2\t\t\t 3\n2\t\t\t 9\t\t\t 4\n3\t\t\t 14\t\t\t 2\nEnter file name (0 for exit ): 2\n\nFile name is: 2\nLength is: 4\nBlocks occupied: \t 9\t 10\t 11\t 12\nEnter file name (0 for exit ): 5\n\nInvalid file name\nEnter file name (0 for exit ): 0",
+        outputKind: "run",
+        result: "The contiguous file allocation strategy was simulated in C, and the blocks allocated to each file were displayed and verified.",
+        fixes: [
+            {
+                file: "File Allocation/Contiguous.c",
+                note: "A file number outside 1 to n read past the end of the arrays. Such numbers are now rejected with \"Invalid file name\", and the program also exits cleanly if input ends.",
+            },
         ],
     },
     Exp7b: {
@@ -361,10 +522,20 @@ export const records: LabRecords = {
             "Read the remaining blocks of the file one by one and append each as a new node at the end of its linked list.",
             "Print the allocation table of file number, start block, length and the chain of blocks linked by \"->\".",
             "Read a file number fn, where 0 means exit.",
+            "If fn is less than 0 or greater than n, print \"Invalid file name\" and repeat from step 7.",
             "If fn = 0, terminate the program.",
             "Otherwise, print the file number and length, and traverse its linked list to print the blocks it occupies.",
             "Repeat from step 7.",
             "Stop.",
+        ],
+        output: "Enter no. of Files: 2\n\nEnter starting block of file 1: 5\n\nEnter no. of blocks occupied by file 1: 3\n\nEnter the blocks: 9 12\n\nEnter starting block of file 2: 20\n\nEnter no. of blocks occupied by file 2: 2\n\nEnter the blocks: 21\n\n\nFile Name\t\t Start Block\t\t Length\t\t Block\n1\t\t\t 5\t\t\t 3\t\t5->9->12\n2\t\t\t 20\t\t\t 2\t\t20->21\nEnter file name (0 for exit ): 1\n\nFile name is: 1\nLength is: 3\nBlocks occupied: \t 5\t 9\t 12\nEnter file name (0 for exit ): 4\n\nInvalid file name\nEnter file name (0 for exit ): 0",
+        outputKind: "run",
+        result: "The linked file allocation strategy was simulated in C, and the blocks allocated to each file were displayed and verified.",
+        fixes: [
+            {
+                file: "File Allocation/linked.c",
+                note: "A file number outside 1 to n read past the end of the arrays and followed an invalid pointer. Such numbers are now rejected with \"Invalid file name\", and the program also exits cleanly if input ends.",
+            },
         ],
     },
     Exp7c: {
@@ -376,10 +547,20 @@ export const records: LabRecords = {
             "Read the blocks of the file and store them in its index block.",
             "Print the allocation table of file number, length and index block.",
             "Read a file number fn, where 0 means exit.",
+            "If fn is less than 0 or greater than n, print \"Invalid file name\" and repeat from step 6.",
             "If fn = 0, terminate the program.",
             "Otherwise, print the file number, its length, its index block and the blocks listed in the index block.",
             "Repeat from step 6.",
             "Stop.",
+        ],
+        output: "Enter no. of Files: 2\n\nEnter index of file 1: 4\n\nEnter no. of blocks occupied by file 1: 3\n\nEnter the blocks: 1 2 3\n\nEnter index of file 2: 7\n\nEnter no. of blocks occupied by file 2: 2\n\nEnter the blocks: 8 9\n\n\nFile Name\t\t Length\t\t Index\n1\t\t\t 3\t\t \t\t4\n2\t\t\t 2\t\t \t\t7\nEnter file name (0 for exit ): 2\n\nFile name is: 2\nLength is: 2\nIndex is: 7\nBlocks occupied: \t 8\t 9\nEnter file name (0 for exit ): 3\n\nInvalid file name\nEnter file name (0 for exit ): 0",
+        outputKind: "run",
+        result: "The indexed file allocation strategy was simulated in C, and the blocks allocated to each file were displayed and verified.",
+        fixes: [
+            {
+                file: "File Allocation/indexed.c",
+                note: "A file number outside 1 to n read past the end of the arrays. Such numbers are now rejected with \"Invalid file name\", and the program also exits cleanly if input ends.",
+            },
         ],
     },
 };

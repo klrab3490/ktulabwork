@@ -20,7 +20,7 @@ void input(){
 void CSCAN(){
 	if(dir==0){
 		for(int i=nr-1; i>=0; i--){
-			if(sortedReq[i]<pos){
+			if(sortedReq[i]<=pos){
 				dist = dist + abs(pos-sortedReq[i]);
 				pos = sortedReq[i];
 				sequence[sp] = sortedReq[i];
@@ -51,7 +51,7 @@ void CSCAN(){
 		
 	}else{
 		for(int i=0; i<nr; i++){
-			if(sortedReq[i]>pos){
+			if(sortedReq[i]>=pos){
 				dist = dist + abs(pos-sortedReq[i]);
 				pos = sortedReq[i];
 				sequence[sp] = sortedReq[i];
