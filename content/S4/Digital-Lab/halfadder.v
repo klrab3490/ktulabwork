@@ -4,6 +4,6 @@ module HALF_ADDER(
 	output sum,
 	output carry
 );
-assign sum = a^^b;
+assign sum = a^b;
 assign carry = a&b;
-endmodule;
+endmodule

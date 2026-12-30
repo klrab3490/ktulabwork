@@ -89,6 +89,47 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "AND gate (andgate.v)",
+                text: "A B | Y\n0 0 | 0\n0 1 | 0\n1 0 | 0\n1 1 | 1",
+            },
+            {
+                title: "OR gate (orgate.v)",
+                text: "A B | Y\n0 0 | 0\n0 1 | 1\n1 0 | 1\n1 1 | 1",
+            },
+            {
+                title: "NOT gate (notgate.v)",
+                text: "A | Y\n0 | 1\n1 | 0",
+            },
+            {
+                title: "NAND gate (nandgate.v)",
+                text: "A B | Y\n0 0 | 1\n0 1 | 1\n1 0 | 1\n1 1 | 0",
+            },
+            {
+                title: "NOR gate (norgate.v)",
+                text: "A B | Y\n0 0 | 1\n0 1 | 0\n1 0 | 0\n1 1 | 0",
+            },
+            {
+                title: "XOR gate (xorgate.v)",
+                text: "A B | Y\n0 0 | 0\n0 1 | 1\n1 0 | 1\n1 1 | 0",
+            },
+            {
+                title: "XNOR gate (xnorgate.v)",
+                text: "A B | Y\n0 0 | 1\n0 1 | 0\n1 0 | 0\n1 1 | 1",
+            },
+        ],
+        outputKind: "run",
+        result: "The basic logic gates AND, OR, NOT, NAND, NOR, XOR and XNOR were designed and simulated using Verilog HDL, and the outputs were verified against their truth tables.",
+        fixes: [
+            { file: "andgate.v", note: "It used the logical operator && instead of the bitwise operator &, which is the correct operator for a gate, so it was changed to &. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "orgate.v", note: "It used the logical operator || instead of the bitwise operator |, which is the correct operator for a gate, so it was changed to |. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "notgate.v", note: "The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "nandgate.v", note: "It used the logical operator && instead of the bitwise operator &, which is the correct operator for a gate, so it was changed to &. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "norgate.v", note: "It used the logical operator || instead of the bitwise operator |, which is the correct operator for a gate, so it was changed to |. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "xorgate.v", note: "It used '^^', which is not a Verilog operator (it only worked because it was read as a XOR with a reduction XOR), so it was changed to the XOR operator ^. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "xnorgate.v", note: "It used the logical operators && and || instead of the bitwise operators & and |, which are the correct gate operators, so they were changed. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+        ],
     },
     Exp2: {
         aim: "To design and simulate half adder, full adder, half subtractor and full subtractor circuits using Verilog HDL.",
@@ -145,6 +186,30 @@ export const records: LabRecords = {
                     "Stop.",
                 ],
             },
+        ],
+        output: [
+            {
+                title: "Half adder (halfadder.v)",
+                text: "a b | sum carry\n0 0 |  0     0\n0 1 |  1     0\n1 0 |  1     0\n1 1 |  0     1",
+            },
+            {
+                title: "Full adder (full_adder.v)",
+                text: "a b c | sum cout\n0 0 0 |  0    0\n0 0 1 |  1    0\n0 1 0 |  1    0\n0 1 1 |  0    1\n1 0 0 |  1    0\n1 0 1 |  0    1\n1 1 0 |  0    1\n1 1 1 |  1    1",
+            },
+            {
+                title: "Half subtractor (halfsub.v)",
+                text: "a b | diff borr\n0 0 |  0    0\n0 1 |  1    1\n1 0 |  1    0\n1 1 |  0    0",
+            },
+            {
+                title: "Full subtractor (full_sub.v)",
+                text: "a b bin | d bout\n0 0  0  | 0  0\n0 0  1  | 1  1\n0 1  0  | 1  1\n0 1  1  | 0  1\n1 0  0  | 1  0\n1 0  1  | 0  0\n1 1  0  | 0  0\n1 1  1  | 1  1",
+            },
+        ],
+        outputKind: "run",
+        result: "The half adder, full adder, half subtractor and full subtractor were designed and simulated using Verilog HDL, and the outputs were verified against their truth tables.",
+        fixes: [
+            { file: "halfadder.v", note: "It used '^^', which is not a Verilog operator (it only worked because it was read as a XOR with a reduction XOR), so it was changed to the XOR operator ^. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
+            { file: "halfsub.v", note: "It used '^^', which is not a Verilog operator (it only worked because it was read as a XOR with a reduction XOR), so it was changed to the XOR operator ^. The file ended with 'endmodule;', and the stray semicolon is rejected by strict Verilog tools, so it was removed." },
         ],
     },
     Exp3: {
@@ -212,6 +277,29 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "D flip-flop (DFF.v)",
+                text: "clk d | q q1\ninit  | 0 1\n ^  1 | 1 0\n ^  1 | 1 0\n ^  0 | 0 1\n ^  1 | 1 0\n ^  0 | 0 1\n ^  0 | 0 1",
+            },
+            {
+                title: "T flip-flop (TFF.v)",
+                text: "clk t | q q1\ninit  | 0 1\n ^  0 | 0 1\n ^  1 | 1 0\n ^  1 | 0 1\n ^  0 | 0 1\n ^  1 | 1 0\n ^  0 | 1 0",
+            },
+            {
+                title: "SR flip-flop (srff.v)",
+                text: "clk s r | q q1\ninit    | 0 1\n ^  0 0 | 0 1\n ^  1 0 | 1 0\n ^  0 0 | 1 0\n ^  0 1 | 0 1\n ^  0 0 | 0 1\n ^  1 1 | x x",
+            },
+            {
+                title: "JK flip-flop (JK_FF.v)",
+                text: "clk j k | q q1\ninit    | 0 1\n ^  0 0 | 0 1\n ^  1 0 | 1 0\n ^  0 0 | 1 0\n ^  1 1 | 0 1\n ^  1 1 | 1 0\n ^  0 1 | 0 1",
+            },
+        ],
+        outputKind: "run",
+        result: "The D, T, SR and JK flip-flops were designed and simulated using Verilog HDL, and the outputs were verified against their characteristic tables.",
+        fixes: [
+            { file: "srff.v", note: "When s = 0 and r = 0 the flip-flop set q to 1 instead of holding its state, which also left q and q1 both at 1. It now keeps q unchanged (q = q), so the previous state is held." },
+        ],
     },
     Exp4: {
         aim: "To design and simulate a 4 to 1 multiplexer and a 1 to 4 demultiplexer using Verilog HDL.",
@@ -245,5 +333,17 @@ export const records: LabRecords = {
                 ],
             },
         ],
+        output: [
+            {
+                title: "4 to 1 multiplexer (4x1mux.v)",
+                text: "in   s1 s0 | out\n1010  0  0 |  0\n1010  0  1 |  1\n1010  1  0 |  0\n1010  1  1 |  1\n0110  0  0 |  0\n0110  0  1 |  1\n0110  1  0 |  1\n0110  1  1 |  0",
+            },
+            {
+                title: "1 to 4 demultiplexer (demux.v)",
+                text: "in s1 s0 | out[3:0]\n0  0  0  |  0000\n0  0  1  |  0000\n0  1  0  |  0000\n0  1  1  |  0000\n1  0  0  |  0001\n1  0  1  |  0010\n1  1  0  |  0100\n1  1  1  |  1000",
+            },
+        ],
+        outputKind: "run",
+        result: "The 4 to 1 multiplexer and 1 to 4 demultiplexer were designed and simulated using Verilog HDL, and the outputs were verified against their truth tables.",
     },
 };

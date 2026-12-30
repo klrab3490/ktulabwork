@@ -4,6 +4,6 @@ module HALF_SUB(
 	output diff,
 	output borr
 );
-assign diff = a^^b;
+assign diff = a^b;
 assign borr = ~a&b;
-endmodule;
+endmodule

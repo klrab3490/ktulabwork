@@ -4,6 +4,6 @@ module OR_GATE(
 	output Y
 );
 
-assign Y =  A||B;
+assign Y =  A|B;
 
-endmodule;
+endmodule

@@ -3,4 +3,4 @@ module NOT_GATE(
 	output Y
 );
 assign Y = ~A;
-endmodule;
+endmodule

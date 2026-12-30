@@ -3,5 +3,5 @@ module XOR_GATE(
 	input B,
 	output Y
 );
-assign Y = A^^B;
-endmodule;
+assign Y = A^B;
+endmodule

@@ -3,5 +3,5 @@ module XNOR_GATE(
 	input B,
 	output Y
 );
-assign Y=~(~A&&B||A&&~B);
-endmodule;
+assign Y=~(~A&B|A&~B);
+endmodule
