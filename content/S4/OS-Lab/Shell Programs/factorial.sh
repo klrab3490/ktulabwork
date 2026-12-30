@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "Enter the no."
 read n
 fact=1

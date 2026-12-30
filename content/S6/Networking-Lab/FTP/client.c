@@ -9,7 +9,7 @@
 #include<unistd.h>
 
 int main(int argc, char * argv[]) {
-        int n, fd, i;
+        int n, fd, i, notfound;
         int sock_ctrl, sock_data;
         char buffer[100], line[100], cmd[100];
         char name[100];
@@ -37,6 +37,7 @@ int main(int argc, char * argv[]) {
         printf(" Enter \"close\" for closing connection\n");
         while (1) {
             i = 0;
+            notfound = 0;
             if ((sock_data = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
                 perror("Creation of client data socket failed");
                     exit(1);
@@ -65,6 +66,8 @@ int main(int argc, char * argv[]) {
                 }
                 do {
                     n = read(sock_data, buffer, sizeof(buffer));
+                    if (n > 0 && i == 0) /* the error message comes as the first chunk */
+                        notfound = (buffer[0] == '@');
                     if (n > 0) { /* count only bytes actually received */
                         write(fd, buffer, n);
                         i += n;
@@ -79,7 +82,7 @@ int main(int argc, char * argv[]) {
                     perror("Error in trimming file");
                 close(fd);
                 close(sock_data);
-                if (buffer[0] == '@') {
+                if (notfound) {
                     p = buffer;
                     printf("%s\n", p++);
                     remove(name);

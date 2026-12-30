@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "Enter length of Fibonacci Series: "
 read N
 a=0

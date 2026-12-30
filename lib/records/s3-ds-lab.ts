@@ -90,11 +90,11 @@ export const records: LabRecords = {
             "Read the infix expression into infix.",
             "Scan each character of infix from left to right.",
             "If the character is '(', push it onto the stack.",
-            "If the character is ')', pop operators and append them to postfix until '(' is on top, then pop and discard the '('.",
+            "If the character is ')', pop operators and append them to postfix until '(' is on top, then pop and discard the '('. If the stack empties without finding '(', print \"Unbalanced parentheses\" and stop.",
             "If the character is an operator and the stack is empty or its precedence is greater than that of stack[top], push it.",
             "Otherwise, if the operator is '^', push it (right associativity). For any other operator, pop and append operators while the stack is not empty and its precedence <= precedence(stack[top]), then push it.",
             "If the character is an operand, append it to postfix.",
-            "After the scan, pop any operators left on the stack and append them to postfix.",
+            "After the scan, pop any operators left on the stack and append them to postfix. If a '(' is found there, print \"Unbalanced parentheses\" and stop.",
             "Print the postfix expression.",
             "Stop.",
         ],
@@ -104,7 +104,7 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "InfixtoPostfix.c",
-                note: "Operators left on the stack were never popped, so the postfix output was incomplete, and the program read stack[-1] when the stack was empty. The remaining operators are now appended after the scan, the empty stack is checked first, and the postfix buffer is enlarged to 100 characters.",
+                note: "Operators left on the stack were never popped, so the postfix output was incomplete, and the program read stack[-1] when the stack was empty. The remaining operators are now appended after the scan, the empty stack is checked first, and the postfix buffer is enlarged to 100 characters. An unmatched ) read below the bottom of the stack; unbalanced parentheses are now reported.",
             },
         ],
     },
@@ -117,7 +117,7 @@ export const records: LabRecords = {
             "Scan each character of postfix until ')' or the end of the string is reached.",
             "If the character is a digit, push its numeric value (postfix[i] - '0') onto the stack.",
             "Otherwise pop the top value into a and the next value into b.",
-            "Compute res = b + a, b - a, b * a, b / a or b raised to the power a (by multiplying b by itself a times) according to the operator.",
+            "Compute res = b + a, b - a, b * a, b / a or b raised to the power a (by multiplying b by itself a times) according to the operator. For '/', if a = 0, print \"Division by zero\" and stop.",
             "Push res onto the stack.",
             "After the scan, pop the value of the expression from the stack and print it as the result.",
             "Stop.",
@@ -128,7 +128,7 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "postfixEvaluation.c",
-                note: "The ^ operator computed bitwise XOR instead of a power, letters were accepted as operands, and the stack was printed instead of the result. Now ^ raises b to the power a, only digits are treated as operands, the result is printed, and the prompt says the expression must end with ')'.",
+                note: "The ^ operator computed bitwise XOR instead of a power, letters were accepted as operands, and the stack was printed instead of the result. Now ^ raises b to the power a, only digits are treated as operands, the result is printed, and the prompt says the expression must end with ')'. Division by zero crashed the program; it now prints \"Division by zero\" and exits.",
             },
         ],
     },

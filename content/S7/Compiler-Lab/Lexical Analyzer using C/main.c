@@ -34,7 +34,8 @@ void main(){
 			str[i++] = c;
 			c=getc(f1);
 			while(isalnum(c) || c == '_'){
-				str[i++] = c;
+				if(i < sizeof(str) - 1) // keep room for '\0'; longer names are cut short
+					str[i++] = c;
 				c=getc(f1);
 			}
 			str[i++] = '\0';

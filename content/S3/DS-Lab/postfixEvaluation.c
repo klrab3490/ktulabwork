@@ -8,6 +8,7 @@ S3 CSA
 #include<stdio.h>
 #include<string.h>
 #include<ctype.h>
+#include<stdlib.h>
 #define MAX_SIZE 100
 // Global variables
 int stack[MAX_SIZE], top=-1;
@@ -70,6 +71,10 @@ void main(){
 					res=b*a;
 					break;
 				case '/':
+					if(a==0){
+						printf("Division by zero\n");
+						exit(1);
+					}
 					res=b/a;
 					break;
 				case '^':

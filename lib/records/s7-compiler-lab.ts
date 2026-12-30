@@ -9,7 +9,7 @@ export const records: LabRecords = {
             "Open input.txt in read mode. If it cannot be opened, print \"File not found!\" and stop.",
             "Read the next character c from the file until EOF is reached.",
             "If c is a digit, keep reading digits and build the integer value num, put back the first non-digit character and print \"num is a number\".",
-            "If c is a letter or an underscore, keep reading letters, digits and underscores into str, terminate str and put back the next character.",
+            "If c is a letter or an underscore, keep reading letters, digits and underscores into str (storing at most 19 characters), terminate str and put back the next character.",
             "Compare str with each entry in keywords. If a match is found, print \"str is a keyword\". Otherwise print \"str is an identifier\".",
             "If c is one of + - * % / & | = < >, print \"c is an operator\".",
             "If c is a space or a tab, skip it.",
@@ -23,7 +23,7 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "Lexical Analyzer using C/main.c",
-                note: "Lines were counted only by counting newlines, so a last line without a newline at its end was missed. The program now counts that last line too, and c is an int so that comparing it with EOF works on every system.",
+                note: "Lines were counted only by counting newlines, so a last line without a newline at its end was missed. The program now counts that last line too, and c is an int so that comparing it with EOF works on every system. An identifier of 20 or more characters also overflowed the str[20] buffer; longer names are now cut to 19 characters.",
             },
         ],
         output: [
@@ -247,7 +247,7 @@ export const records: LabRecords = {
                     "Start.",
                     "Declare the token NUM, make + and - left associative, and give * / % higher precedence, also left associative.",
                     "Define the grammar ArithmeticExpression -> E and E -> E + E | E - E | E * E | E / E | E % E | ( E ) | NUM.",
-                    "For each production, compute the value of E from its parts, for example $$ = $1 + $3 for E -> E + E, $$ = $2 for E -> ( E ) and $$ = $1 for E -> NUM.",
+                    "For each production, compute the value of E from its parts, for example $$ = $1 + $3 for E -> E + E, $$ = $2 for E -> ( E ) and $$ = $1 for E -> NUM. For / and %, if $3 is 0, print \"Division by zero\" and exit.",
                     "Prompt the user to enter an arithmetic expression and call yyparse().",
                     "When ArithmeticExpression -> E is reduced, print \"Result=\" followed by the value and return.",
                     "If a syntax error occurs, yyerror() prints \"Invalid expression\".",
@@ -258,7 +258,7 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "YACC Programs/Simple calculator using YACC/yaccal.y",
-                note: "yylex() and yyerror() were not declared before use, and yyerror() did not take the message argument, so newer compilers stopped with an error. Both functions are now declared and yyerror() takes the message.",
+                note: "yylex() and yyerror() were not declared before use, and yyerror() did not take the message argument, so newer compilers stopped with an error. Both functions are now declared and yyerror() takes the message. Dividing by zero with / or % crashed the program, so it now prints \"Division by zero\" and exits.",
             },
             {
                 file: "YACC Programs/Simple calculator using YACC/yaccal.l",

@@ -306,11 +306,43 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "Shell Programs/armstrong.sh",
-                note: "copy=num stored the text num instead of the value, and only worked because bash looks the name up again in arithmetic. It is now copy=$num.",
+                note: "copy=num stored the text num instead of the value, and only worked because bash looks the name up again in arithmetic. It is now copy=$num. A #!/bin/bash line was also added at the top, because the script uses bash-only syntax and fails under sh on Ubuntu, where sh is dash.",
             },
             {
                 file: "Shell Programs/sumofdigits.sh",
-                note: "num=$num/10 built a growing text expression such as 1234/10/10 instead of dividing. It now uses arithmetic expansion, num=$((num/10)).",
+                note: "num=$num/10 built a growing text expression such as 1234/10/10 instead of dividing. It now uses arithmetic expansion, num=$((num/10)). A #!/bin/bash line was also added at the top, because the script uses bash-only syntax and fails under sh on Ubuntu, where sh is dash.",
+            },
+            {
+                file: "Shell Programs/hello.sh",
+                note: "A #!/bin/bash line was added at the top, like the other scripts. This script itself has no bash-only syntax and runs under sh too.",
+            },
+            {
+                file: "Shell Programs/evenodd.sh",
+                note: "A #!/bin/bash line was added at the top so the script runs under bash. On Ubuntu, sh is dash, which treats the (( )) arithmetic test as a command and fails.",
+            },
+            {
+                file: "Shell Programs/largest.sh",
+                note: "A #!/bin/bash line was added at the top so the script runs under bash. On Ubuntu, sh is dash, which rejects its for (( )) loops and arrays with \"Bad for loop variable\".",
+            },
+            {
+                file: "Shell Programs/swap.sh",
+                note: "A #!/bin/bash line was added at the top, like the other scripts. This script itself has no bash-only syntax and runs under sh too.",
+            },
+            {
+                file: "Shell Programs/sumofn.sh",
+                note: "A #!/bin/bash line was added at the top so the script runs under bash. On Ubuntu, sh is dash, which rejects its for (( )) loop with \"Bad for loop variable\".",
+            },
+            {
+                file: "Shell Programs/factorial.sh",
+                note: "A #!/bin/bash line was added at the top so the script runs under bash. On Ubuntu, sh is dash, which rejects its for (( )) loop with \"Bad for loop variable\".",
+            },
+            {
+                file: "Shell Programs/fibonacci.sh",
+                note: "A #!/bin/bash line was added at the top so the script runs under bash. On Ubuntu, sh is dash, which rejects its for (( )) loop with \"Bad for loop variable\".",
+            },
+            {
+                file: "Shell Programs/sort.sh",
+                note: "A #!/bin/bash line was added at the top so the script runs under bash. On Ubuntu, sh is dash, which rejects its for (( )) loops and arrays with \"Bad for loop variable\".",
             },
         ],
     },

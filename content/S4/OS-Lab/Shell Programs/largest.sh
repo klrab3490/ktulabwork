@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "Enter the length of array: "
 read n
 for((i=0; i<n; i++))

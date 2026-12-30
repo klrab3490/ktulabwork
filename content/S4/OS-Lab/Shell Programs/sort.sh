@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "Enter the length of array: "
 read n
 echo "Enter array elements"

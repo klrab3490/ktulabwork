@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "Enter the no. of numbers"
 read n
 for((i=0; i<=n; i++))

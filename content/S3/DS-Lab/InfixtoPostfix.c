@@ -60,9 +60,13 @@ void main(){
 				push(infix[i]);
 				break;
 			case ')':
-				while(stack[top] != '('){
+				while(top!=-1 && stack[top] != '('){
 					postfix[j] = pop();
 					j++;
+				}
+				if(top==-1){ // no matching '('
+					printf("Unbalanced parentheses\n");
+					exit(1);
 				}
 	            pop(); 
 				break;
@@ -100,6 +104,10 @@ void main(){
 	}
 	// Pop the operators left on the stack
 	while(top!=-1){
+		if(stack[top] == '('){ // a '(' that was never closed
+			printf("Unbalanced parentheses\n");
+			exit(1);
+		}
 		postfix[j] = pop();
 		j++;
 	}

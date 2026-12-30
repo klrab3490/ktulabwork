@@ -4,23 +4,31 @@
 #include<netinet/in.h>
 #include<arpa/inet.h>
 #include<stdlib.h>
+#include<string.h>
 #include<unistd.h>
 #include<pthread.h>
 #include<fcntl.h>
 
 #define WSIZE 2
 int sockfd, up = -1, low = 0, g;
+// Both threads send frames on the same socket, so each frame (type byte
+// and frame number) goes out in a single write() and can't be split up.
+void sendframe(char type, int num) {
+  char frame[1 + sizeof(int)];
+  frame[0] = type;
+  memcpy(frame + 1, & num, sizeof(num));
+  write(sockfd, frame, sizeof(frame));
+}
 void * senddata() {
   char ch = 'd';
   while (1) {
     up++;
-    while ((up - low) > WSIZE) {
+    while ((up - low) >= WSIZE) { // at most WSIZE frames unacknowledged
       printf("congestion.... \n");
       sleep(1);
     }
     printf("Data sent : %d\n", up);
-    write(sockfd, & ch, 1);
-    write(sockfd, & up, sizeof(up));
+    sendframe(ch, up);
     sleep(1);
   }
 }
@@ -35,8 +43,7 @@ void * recvdata() {
       low++;
     } else if (c == 'c') {
       printf("Data %d corrupted, sending again\n", g);
-      write(sockfd, & ch, 1);
-      write(sockfd, & g, sizeof(g));
+      sendframe(ch, g);
     }
     sleep(1);
   }
