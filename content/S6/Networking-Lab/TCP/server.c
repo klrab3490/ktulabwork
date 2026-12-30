@@ -30,7 +30,7 @@ int main(){
   // to reset server_addr variable
   memset(&server_addr, '\0', sizeof(server_addr));
   server_addr.sin_family = AF_INET;
-  server_addr.sin_port = port;
+  server_addr.sin_port = htons(port);
   // used for converting ip address to binary format. provided by arpa/inet.h
   server_addr.sin_addr.s_addr = inet_addr(ip);
  // Bind the socket descriptor to the server address:
@@ -52,13 +52,15 @@ addr_size = sizeof(client_addr);
     // Clears data in buffer
     bzero(buffer, 1024);
     // Recieve message and store in buffer variable
-    recv(client_sock, buffer, sizeof(buffer), 0);
+    // Stop when the client disconnects (recv returns 0)
+    if (recv(client_sock, buffer, sizeof(buffer) - 1, 0) <= 0)
+      break;
     printf("Client: %s\n", buffer);
     bzero(buffer, 1024);
     printf("Enter message: ");
 	fgets(buffer,1024,stdin);
     printf("Server: %s\n", buffer);
-    send(client_sock, buffer, sizeof(buffer), 0);
+    send(client_sock, buffer, strlen(buffer), 0);
   }
 	  // Disconnect present client from server
   close(client_sock);

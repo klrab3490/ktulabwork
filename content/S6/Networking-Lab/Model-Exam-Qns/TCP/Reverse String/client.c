@@ -30,10 +30,12 @@ int main()
     char buffer[1024];
     printf("Enter a string to reverse: ");
     fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\n")] = '\0'; // remove the newline from fgets
 
     send(sock, buffer, strlen(buffer), 0);
 
-    recv(sock, buffer, sizeof(buffer), 0);
+    n = recv(sock, buffer, sizeof(buffer) - 1, 0);
+    buffer[n > 0 ? n : 0] = '\0';
     printf("Reversed string: %s\n", buffer);
 
     close(sock);

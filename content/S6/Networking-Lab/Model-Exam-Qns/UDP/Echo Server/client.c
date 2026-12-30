@@ -33,7 +33,8 @@ int main()
         bzero(buffer, 1024);
 
         printf("Enter message: ");
-        fgets(buffer, sizeof(buffer), stdin);
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL) // stop at end of input (Ctrl+D)
+            break;
 
         n = sendto(client_sock, buffer, strlen(buffer), 0, (struct sockaddr *)&server_addr, sizeof(server_addr));
         if (n < 0)

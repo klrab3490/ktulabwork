@@ -55,7 +55,9 @@ int main()
 
   char buffer[1024];
 
-  recv(client_sock, buffer, sizeof(buffer), 0);
+  n = recv(client_sock, buffer, sizeof(buffer) - 1, 0);
+  buffer[n > 0 ? n : 0] = '\0';
+  buffer[strcspn(buffer, "\n")] = '\0'; // do not reverse the newline
   printf("Client: %s\n", buffer);
 
   reverseString(buffer);

@@ -32,9 +32,12 @@ int main()
 
     send(sock, &num, sizeof(num), 0);
 
-    int result;
+    unsigned long long result;
     recv(sock, &result, sizeof(result), 0);
-    printf("Factorial of %d: %d\n", num, result);
+    if (result == 0)
+        printf("Enter a number from 0 to 20\n");
+    else
+        printf("Factorial of %d: %llu\n", num, result);
     close(sock);
     printf("Disconnected from the server.\n");
     return 0;

@@ -24,7 +24,7 @@ int main() {
     return 0;
 }
 void dijkstra(int _num_nodes) {
-    int i, min_val, l;
+    int i, min_val = -1, l;
     int k = 0;
     int m = 0;
     int min = 999;
@@ -58,6 +58,8 @@ void dijkstra(int _num_nodes) {
                 }
             }
         }
+        if (min_val == -1) /* remaining nodes cannot be reached */
+            break;
         last++;
         arr[last] = min_val;
         for (i = 0; i < _num_nodes; i++) {
@@ -82,12 +84,17 @@ void dijkstra(int _num_nodes) {
         min = 999;
         min_val = -1;
     } while (length_of(arr) != _num_nodes);
-    i = 1;
+    i = 0;
     l = 1;
     while (i < _num_nodes) {
-        print_route(i, l);
-        printf("[ distance = %d]", dist[i]);
-        printf("\n");
+        if (i != src) { /* print a route to every node except the source */
+            if (dist[i] == 999)
+                printf("No route to %d ", i);
+            else
+                print_route(i, l);
+            printf("[ distance = %d]", dist[i]);
+            printf("\n");
+        }
         i++;
         l++;
         for (k = 0; k < 20; k++)

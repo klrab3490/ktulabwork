@@ -319,6 +319,8 @@ export const semesters: Semester[] = [
                         "Sliding window protocols",
                         files(
                             "Sliding Window Protocols/",
+                            "Stop and Wait/server.c",
+                            "Stop and Wait/client.c",
                             "gobackn/server.c",
                             "gobackn/client.c",
                             "Selective Repeat/server.c",

@@ -4,6 +4,8 @@
 #include<arpa/inet.h>
 #include<fcntl.h>
 #include<pthread.h>
+#include<stdlib.h>
+#include<unistd.h>
 
 int sockfd, m, n, s = -1, g = 0;
 void * senddata() {
@@ -11,7 +13,7 @@ void * senddata() {
   while (1) {
     s++;
     write(sockfd, & ch, 1);
-    write(sockfd, & s, 1);
+    write(sockfd, & s, sizeof(s));
     printf("Send data %d\n", s);
     sleep(1);
   }
@@ -21,7 +23,9 @@ void * receivedata() {
   char ca;
   while (1) {
     n = read(sockfd, & ca, 1);
-    m = read(sockfd, & g, 1);
+    m = read(sockfd, & g, sizeof(g));
+    if (n <= 0 || m <= 0)
+      break; // server closed the connection
     if (ca == 'a') {
       printf("Ack %d Received\n", g);
       sleep(1);
@@ -30,9 +34,10 @@ void * receivedata() {
       s = g - 1;
     }
   }
+  return 0;
 }
 
-main() {
+int main() {
   pthread_t s, r;
   struct sockaddr_in cliaddr;
   cliaddr.sin_family = PF_INET;
@@ -45,7 +50,8 @@ main() {
   sleep(1);
   pthread_create( & r, 0, receivedata, 0);
   sleep(1);
-  while (1);
+  pthread_join(r, 0);
+  return 0;
 
 }
 

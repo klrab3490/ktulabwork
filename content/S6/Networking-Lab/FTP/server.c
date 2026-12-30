@@ -14,7 +14,7 @@ int main(int argc, char * argv[]) {
         int file_present = 1;
         char name[100], buffer[100], cmd[100];
         struct sockaddr_in servaddr, cliaddr;
-        int cli_len = sizeof(cliaddr);
+        socklen_t cli_len = sizeof(cliaddr);
         if (argc != 2) {
             fprintf(stderr, "Usage: ./server port\n");
             exit(1);
@@ -41,20 +41,19 @@ int main(int argc, char * argv[]) {
             perror("server bind failed for data listening socket");
             exit(1);
         }
-        listen(listen_control, 5);
         listen(listen_data, 5);
         for (;;) {
             if ((sock_ctrl = accept(listen_control, (struct sockaddr * ) & servaddr, & cli_len)) < 0) {
                 perror("accept failed");
                 exit(1);
             }
-            servaddr.sin_port = htons(atoi(argv[1] + 1));
+            servaddr.sin_port = htons(atoi(argv[1]) + 1);
             if (fork() == 0) {
                 close(listen_control);
                 while (1) {
                     i = 0;
                     n = read(sock_ctrl, cmd, 100);
-                    if (strcmp(cmd, "close") == 0) {
+                    if (n <= 0 || strcmp(cmd, "close") == 0) {
                         break;
                     } else {
                         read(sock_ctrl, name, 100);
@@ -76,8 +75,8 @@ int main(int argc, char * argv[]) {
                                 i = i + n;
                             } while (n > 0);
                             close(fd);
-                            sprintf(buffer, "FILE %s RECEIVED FROM SERVER WITH PROCESS ID = % d ",name, getpid());
-                                m = write(sock_data, buffer, strlen(buffer));
+                            sprintf(buffer, "FILE %s SENT FROM SERVER WITH PROCESS ID = %d",name, getpid());
+                                printf("%s\n", buffer);
                             }
                             else {
                                 m = write(sock_data, buffer, sizeof(buffer));

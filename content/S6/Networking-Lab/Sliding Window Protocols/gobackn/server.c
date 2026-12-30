@@ -4,12 +4,15 @@
 #include<arpa/inet.h>
 #include<fcntl.h>
 #include<pthread.h>
+#include<stdlib.h>
+#include<unistd.h>
 
 
-main() {
-  int sockfd, newsockfd, clilen, g = 0, n, m, p = 0, f = -1, k;
+int main() {
+  int sockfd, newsockfd, g = 0, n, m, p = 0, f = -1, k;
   char ca = 'a', can = 'c', ch;
   struct sockaddr_in serv_addr, cli_addr;
+  socklen_t clilen;
   serv_addr.sin_family = PF_INET;
   serv_addr.sin_addr.s_addr = htonl(INADDR_ANY);
   serv_addr.sin_port = htons(8084);
@@ -21,14 +24,16 @@ main() {
   newsockfd = accept(sockfd, (struct sockaddr * ) & cli_addr, & clilen);
   while (1) {
     n = read(newsockfd, & ch, 1);
-    m = read(newsockfd, & g, 1);
-    if (ch = 'd') {
+    m = read(newsockfd, & g, sizeof(g));
+    if (n <= 0 || m <= 0)
+      break; // client closed the connection
+    if (ch == 'd') {
       k = rand();
       if (k % 3 == 0) {
         if (g == f + 1) {
           printf("Data %d Corrupted\n", g);
           write(newsockfd, & can, 1);
-          write(newsockfd, & g, 1);
+          write(newsockfd, & g, sizeof(g));
           sleep(2);
         } else {
           printf("Discarded data %d\n", g);
@@ -38,7 +43,7 @@ main() {
         if (g == p) {
           printf("Data %d received\n", g);
           write(newsockfd, & ca, 1);
-          write(newsockfd, & g, 1);
+          write(newsockfd, & g, sizeof(g));
           printf("Data %d acknowledged\n", g);
           f = g;
         } else
@@ -48,5 +53,6 @@ main() {
       }
     }
   }
+  return 0;
 }
 

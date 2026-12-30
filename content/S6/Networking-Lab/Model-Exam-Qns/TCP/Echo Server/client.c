@@ -28,7 +28,8 @@ int main() {
     while (1) {
         bzero(buffer, 1024);
         printf("Enter message: ");
-        fgets(buffer, 1024, stdin);
+        if (fgets(buffer, 1024, stdin) == NULL) // stop at end of input (Ctrl+D)
+            break;
         printf("Client: %s\n", buffer);
         send(sock, buffer, strlen(buffer), 0);
         bzero(buffer, 1024);

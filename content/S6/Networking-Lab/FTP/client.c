@@ -52,7 +52,7 @@ int main(int argc, char * argv[]) {
                 printf("Enter filename:");
                 scanf("%s", name);
                 printf("name of file = %s\n", name);
-                if ((fd = open(name, O_WRONLY | O_CREAT)) < 0) {
+                if ((fd = open(name, O_WRONLY | O_CREAT | O_TRUNC, 0644)) < 0) {
                     perror("Error in opening file ");
                     exit(1);
                 }
@@ -68,6 +68,8 @@ int main(int argc, char * argv[]) {
                     write(fd, buffer, n);
                     i += n;
                 } while (n > 0);
+                close(fd);
+                close(sock_data);
                 if (buffer[0] == '@') {
                     p = buffer;
                     printf("%s\n", p++);

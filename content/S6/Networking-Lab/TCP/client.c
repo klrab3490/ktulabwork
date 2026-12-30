@@ -28,7 +28,7 @@ int main(){
   // to reset server_addr variable
   memset(&addr, '\0', sizeof(addr));
   addr.sin_family = AF_INET;
-  addr.sin_port = port;
+  addr.sin_port = htons(port);
   // used for converting ip address to binary format. provided by arpa/inet.h
   addr.sin_addr.s_addr = inet_addr(ip);
   // Connect to server
@@ -37,11 +37,15 @@ int main(){
   while(1){
 	  bzero(buffer, 1024);
 	  printf("Enter message: ");
-	  fgets(buffer,1024,stdin);
+	  // Stop at end of input (Ctrl+D)
+	  if (fgets(buffer,1024,stdin) == NULL)
+		  break;
 	  printf("Client: %s\n", buffer);
 	  send(sock, buffer, strlen(buffer), 0);
 	  bzero(buffer, 1024);
-	  recv(sock, buffer, sizeof(buffer), 0);
+	  // Stop when the server disconnects (recv returns 0)
+	  if (recv(sock, buffer, sizeof(buffer) - 1, 0) <= 0)
+		  break;
 	  printf("Server: %s\n", buffer);
   }
   close(sock);

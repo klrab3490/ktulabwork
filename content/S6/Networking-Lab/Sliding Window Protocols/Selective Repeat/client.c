@@ -1,6 +1,10 @@
 #include<stdio.h>
 #include<sys/types.h>
+#include<sys/socket.h>
 #include<netinet/in.h>
+#include<arpa/inet.h>
+#include<stdlib.h>
+#include<unistd.h>
 #include<pthread.h>
 #include<fcntl.h>
 
@@ -16,7 +20,7 @@ void * senddata() {
     }
     printf("Data sent : %d\n", up);
     write(sockfd, & ch, 1);
-    write(sockfd, & up, 1);
+    write(sockfd, & up, sizeof(up));
     sleep(1);
   }
 }
@@ -24,32 +28,34 @@ void * recvdata() {
   char c;
   char ch = 'd';
   while (1) {
-    read(sockfd, & c, 1);
-    read(sockfd, & g, 1);
+    if (read(sockfd, & c, 1) <= 0 || read(sockfd, & g, sizeof(g)) <= 0)
+      break; // server closed the connection
     if (c == 'a') {
       printf("Data acknowledged : %d\n", g);
       low++;
     } else if (c == 'c') {
       printf("Data %d corrupted, sending again\n", g);
       write(sockfd, & ch, 1);
-      write(sockfd, & g, 1);
+      write(sockfd, & g, sizeof(g));
     }
     sleep(1);
   }
+  return 0;
 }
 int main() {
   pthread_t s, r;
   sockfd = socket(AF_INET, SOCK_STREAM, 0);
   struct sockaddr_in server;
   server.sin_family = AF_INET;
-  server.sin_port = 8888;
+  server.sin_port = htons(8888);
   server.sin_addr.s_addr = INADDR_ANY;
   connect(sockfd, (struct sockaddr * ) & server, sizeof(server));
   pthread_create( & s, 0, senddata, 0);
   sleep(1);
   pthread_create( & r, 0, recvdata, 0);
   sleep(1);
-  while (1);
+  pthread_join(r, 0);
+  return 0;
 }
 
 

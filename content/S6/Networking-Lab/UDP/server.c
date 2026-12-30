@@ -17,6 +17,7 @@ int main() {
 	int sfd, num;
 	time_t current_time;
 	struct sockaddr_in servaddr, clientaddr;
+	socklen_t addrlen;
 	sfd = socket(AF_INET, SOCK_DGRAM,IPPROTO_UDP);
 	if (sfd == ERROR) {
 		perror("Could not open a socket");
@@ -39,7 +40,8 @@ int main() {
 
 	printf("Server is running on %s:%d\n", IP_STR, S_PORT);
 	while(1) {
-		recvfrom(sfd, &num, sizeof(num), 0, (struct sockaddr *)&clientaddr, (socklen_t *)&clientaddr);
+		addrlen = sizeof(clientaddr);
+		recvfrom(sfd, &num, sizeof(num), 0, (struct sockaddr *)&clientaddr, &addrlen);
 		current_time = time(NULL);
 		printf("Client at %s:%d asked for time: %s\n", inet_ntoa(clientaddr.sin_addr), ntohs(clientaddr.sin_port), ctime(&current_time));
 		sendto(sfd, &current_time, sizeof(current_time), 0, (struct sockaddr *)&clientaddr, sizeof(clientaddr));

@@ -26,13 +26,15 @@ int main() {
     char buffer[1024];
     printf("Enter a string to reverse: ");
     fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\n")] = '\0'; // remove the newline from fgets
     
     sendto(sock, buffer, strlen(buffer), 0, (struct sockaddr *)&server_addr, sizeof(server_addr));
     printf("String sent to server.\n");
 
     addr_size = sizeof(server_addr);
     
-    recvfrom(sock, buffer, sizeof(buffer), 0, (struct sockaddr *)&server_addr, &addr_size);
+    n = recvfrom(sock, buffer, sizeof(buffer) - 1, 0, (struct sockaddr *)&server_addr, &addr_size);
+    buffer[n > 0 ? n : 0] = '\0';
     printf("Reversed string: %s\n", buffer);
 
     close(sock);

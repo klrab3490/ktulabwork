@@ -11,10 +11,11 @@ set namfile [open out.nam w]
 $ns namtrace-all $namfile
 #define the finish procedure
 proc finish {} {
-global ns tracefile1 namfile
+global ns tracefile1 namfile winfile
 $ns flush-trace
 close $tracefile1
 close $namfile
+close $winfile
 exec nam out.nam &
 exit 0
 }

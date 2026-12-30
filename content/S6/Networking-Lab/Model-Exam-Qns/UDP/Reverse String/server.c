@@ -50,7 +50,9 @@ int main()
     addr_size = sizeof(client_addr);
     char buffer[1024];
 
-    recvfrom(server_sock, buffer, sizeof(buffer), 0, (struct sockaddr *)&client_addr, &addr_size);
+    n = recvfrom(server_sock, buffer, sizeof(buffer) - 1, 0, (struct sockaddr *)&client_addr, &addr_size);
+    buffer[n > 0 ? n : 0] = '\0';
+    buffer[strcspn(buffer, "\n")] = '\0'; // do not reverse the newline
     printf("Client: %s\n", buffer);
 
     reverseString(buffer);

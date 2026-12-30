@@ -4,7 +4,8 @@
 #include <unistd.h>
 #include <arpa/inet.h>
 
-int factorial(int n)
+// unsigned long long holds factorials up to 20! (int overflows after 12!)
+unsigned long long factorial(int n)
 {
     if (n == 0)
         return 1;
@@ -46,7 +47,9 @@ int main()
     recvfrom(server_sock, &number, sizeof(number), 0, (struct sockaddr *)&client_addr, &addr_size);
     printf("Client: %d\n", number);
 
-    int result = factorial(number);
+    // Factorial is not defined for negative numbers and 21! does not fit,
+    // so the server sends 0 to tell the client the input is invalid
+    unsigned long long result = (number < 0 || number > 20) ? 0 : factorial(number);
 
     sendto(server_sock, &result, sizeof(result), 0, (struct sockaddr *)&client_addr, addr_size);
 

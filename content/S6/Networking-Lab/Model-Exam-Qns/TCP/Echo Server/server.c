@@ -40,7 +40,9 @@ int main()
   while (1)
   {
     bzero(buffer, 1024);
-    recv(client_sock, buffer, sizeof(buffer), 0);
+    // Stop when the client disconnects (recv returns 0)
+    if (recv(client_sock, buffer, sizeof(buffer) - 1, 0) <= 0)
+      break;
     printf("Client: %s\n", buffer);
     send(client_sock, buffer, strlen(buffer), 0);
     printf("Server: %s\n", buffer);

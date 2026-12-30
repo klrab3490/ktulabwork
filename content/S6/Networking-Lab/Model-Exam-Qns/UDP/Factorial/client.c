@@ -32,11 +32,14 @@ int main()
     sendto(sock, &number, sizeof(number), 0, (struct sockaddr *)&server_addr, sizeof(server_addr));
     printf("Number sent to server.\n");
 
-    int result;
+    unsigned long long result;
     addr_size = sizeof(server_addr);
 
     recvfrom(sock, &result, sizeof(result), 0, (struct sockaddr *)&server_addr, &addr_size);
-    printf("Factorial of %d: %d\n", number, result);
+    if (result == 0)
+        printf("Enter a number from 0 to 20\n");
+    else
+        printf("Factorial of %d: %llu\n", number, result);
 
     close(sock);
     printf("Disconnected from the server.\n");
