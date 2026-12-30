@@ -1,0 +1,26 @@
+name: Missing experiment or lab
+description: Ask for an experiment, lab or semester that isn't on the site
+title: "[Request] "
+labels: ["content", "request"]
+body:
+  - type: input
+    id: course
+    attributes:
+      label: Course
+      description: KTU course code and name
+      placeholder: CSL411 Compiler Lab
+    validations:
+      required: true
+  - type: textarea
+    id: experiments
+    attributes:
+      label: Experiments needed
+      description: Numbers and titles as they appear in the syllabus
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I have working programs for these and can open a pull request

@@ -1,0 +1,24 @@
+name: Website problem
+description: Something on the site looks broken or doesn't work
+title: "[Site] "
+labels: ["website"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://…
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: Add a screenshot if you can
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on Android, Safari on iPhone, …

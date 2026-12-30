@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/klrab3490/ktulabwork/blob/main/CONTRIBUTING.md
+    about: How to add or fix a program yourself
+  - name: Report a security problem
+    url: https://github.com/klrab3490/ktulabwork/security/advisories/new
+    about: Report privately, not as a public issue
