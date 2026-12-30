@@ -10,7 +10,7 @@
  */
 
 import { labRecords } from "@/lib/records";
-import type { Algorithm } from "@/lib/records/types";
+import type { Algorithm, Fix, Output, OutputKind } from "@/lib/records/types";
 
 export type Contributor = {
     name: string;
@@ -34,8 +34,11 @@ export type Experiment = {
     aim?: string;
     algorithm?: Algorithm;
     programs?: Program[];
-    output?: string;
+    output?: Output;
+    outputKind?: OutputKind;
     result?: string;
+    /** Corrections made to this experiment's programs in content/ */
+    fixes?: Fix[];
     /** Overrides the lab's source contributor for this experiment */
     contributors?: Contributor[];
 };
@@ -409,6 +412,10 @@ for (const s of semesters) {
             if (!r) continue;
             e.aim ??= r.aim;
             e.algorithm ??= r.algorithm;
+            e.fixes ??= r.fixes;
+            e.output ??= r.output;
+            e.outputKind ??= r.outputKind;
+            e.result ??= r.result;
         }
     }
 }

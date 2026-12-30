@@ -7,7 +7,7 @@ import { Crumbs } from "@/components/site/crumbs";
 import { CopyButton } from "@/components/site/copy-button";
 import { ProgramSet } from "@/components/site/program-set";
 import { loadProgram } from "@/lib/content";
-import type { Algorithm, AlgorithmPart } from "@/lib/records/types";
+import type { Algorithm, AlgorithmPart, Output, OutputKind } from "@/lib/records/types";
 import { creditsFor, getExperiment, getLab, getSemester, semesters, site, type Contributor } from "@/lib/labs";
 
 export const dynamicParams = false;
@@ -68,6 +68,39 @@ function AlgorithmView({ algorithm }: { algorithm: Algorithm }) {
                     <h3 className="mb-3 font-mono text-sm font-medium text-primary">{part.title}</h3>
                     <Steps steps={part.steps} />
                 </div>
+            ))}
+        </div>
+    );
+}
+
+function Transcript({ title, text, kind }: { title: string; text: string; kind?: OutputKind }) {
+    const expected = kind === "expected";
+    return (
+        <figure className="overflow-hidden rounded-lg border bg-[#0a101b] text-[#d6dce8]">
+            <figcaption className="flex items-center justify-between gap-3 border-b border-white/10 py-1.5 pr-1.5 pl-4 font-mono text-xs text-[#8792a8]">
+                <span className="min-w-0 truncate">
+                    {title}
+                    {expected && <span className="ml-2 text-[#f2c14e]">expected, not executed</span>}
+                </span>
+                <CopyButton text={text} />
+            </figcaption>
+            <pre className="max-h-[60vh] overflow-auto p-4 font-mono text-[13px] leading-6">{text}</pre>
+        </figure>
+    );
+}
+
+function OutputView({ output, kind }: { output: Output; kind?: OutputKind }) {
+    const parts = typeof output === "string" ? [{ title: kind === "expected" ? "expected result" : "sample run", text: output }] : output;
+    return (
+        <div className="space-y-4">
+            {kind === "expected" && (
+                <p className="max-w-[68ch] text-sm text-muted-foreground">
+                    This program needs hardware or software that can&apos;t be run for this site, so the output below was
+                    worked out from the code rather than captured from a run.
+                </p>
+            )}
+            {parts.map((p) => (
+                <Transcript key={p.title} title={p.title} text={p.text} kind={kind} />
             ))}
         </div>
     );
@@ -193,19 +226,13 @@ export default async function ExperimentPage({ params }: Props) {
 
                 {programs.length > 0 && (
                     <Section id="program" title={programs.length > 1 ? `Programs (${programs.length} files)` : "Program"}>
-                        <ProgramSet programs={programs} urlFor={urlFor} />
+                        <ProgramSet programs={programs} urlFor={urlFor} fixes={Object.fromEntries((e.fixes ?? []).map((f) => [f.file, f.note]))} />
                     </Section>
                 )}
 
                 {e.output && (
                     <Section id="output" title="Output">
-                        <figure className="overflow-hidden rounded-lg border bg-[#0a101b] text-[#d6dce8]">
-                            <figcaption className="flex items-center justify-between border-b border-white/10 py-1.5 pr-1.5 pl-4 font-mono text-xs text-[#8792a8]">
-                                sample run
-                                <CopyButton text={e.output} />
-                            </figcaption>
-                            <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-6">{e.output}</pre>
-                        </figure>
+                        <OutputView output={e.output} kind={e.outputKind} />
                     </Section>
                 )}
 

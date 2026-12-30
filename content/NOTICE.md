@@ -17,6 +17,12 @@ The files in `content/` are lab programs written by students. They are **not** c
 
 Files keep the folder layout of their source repository, and each code block on the site links to the original file.
 
+## Changes from the originals
+
+Some copies here have been corrected so they compile and give the right output (for example, invalid Verilog operators, off-by-one loops and missing SQL terminators). Each corrected file shows a "Fixed in this copy" note on its experiment page saying what changed, and its "Original (unfixed)" link still points to the author's unmodified file. The full list of corrections is in the `fixes` entries of `lib/records/`.
+
+`S6/Networking-Lab/Sliding Window Protocols/Stop and Wait/` was written for this site. The original repository's Stop and Wait files were copies of the Selective Repeat programs.
+
 ## Terms
 
 Copyright in each program stays with its author. The programs are shown here, with credit, so students can study them. If you are an author and want your work credited differently or removed, [open an issue](https://github.com/klrab3490/ktulabwork/issues) and it will be handled promptly.
