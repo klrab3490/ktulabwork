@@ -44,6 +44,8 @@ void explore() {
     printf("\n");
     i++;
   }
+  if (strchr(str, '=') == NULL) /* no assignment: nothing left to print */
+    return;
   fleft(strchr(str, '=') - str);
   fright(strchr(str, '=') - str);
   printf("\t%s = %s\n", left, right);

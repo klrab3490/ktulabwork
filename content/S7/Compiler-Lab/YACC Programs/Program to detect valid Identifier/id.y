@@ -1,7 +1,7 @@
 %{
  #include<stdio.h>
 int yylex(void);
-int yyerror(const char *s);
+void yyerror(const char *s);
 int valid=1;
 
 %}
@@ -15,15 +15,13 @@ start : letter s
 s :letter s| digit s |   ;
 %%
 
-int yyerror(const char *s)
+void yyerror(const char *s)
 
 {
 
     printf("\nIts not an identifier!\n");
 
     valid=0;
-
-    return 0;
 
 }
 

@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 int yylex(void);
-int yyerror(const char *s);
+void yyerror(const char *s);
 %}
 %token NUMBER ID
 %left '+''-'
@@ -21,7 +21,7 @@ printf("Enter the expression: ");
 yyparse();
 printf("valid expression: \n");
 }
-int yyerror(const char *s)
+void yyerror(const char *s)
 {
 printf("invalid expression:\n");
 exit(1);

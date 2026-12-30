@@ -1,4 +1,5 @@
 import path from "node:path";
+import type { Fix } from "@/lib/records/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CodeBlock } from "@/components/site/code-block";
 import type { LoadedProgram } from "@/lib/content";
@@ -24,11 +25,11 @@ export function ProgramSet({
     programs: LoadedProgram[];
     urlFor?: (file: string) => string;
     /** file path -> fix note */
-    fixes?: Record<string, string>;
+    fixes?: Record<string, Fix>;
 }) {
     if (programs.length === 1) {
         const p = programs[0];
-        return <CodeBlock {...p} sourceUrl={urlFor?.(p.filename)} fixNote={fixes[p.filename]} />;
+        return <CodeBlock {...p} sourceUrl={urlFor?.(p.filename)} fixNote={fixes[p.filename]?.note} written={fixes[p.filename]?.written} />;
     }
 
     const prefix = commonDir(programs.map((p) => p.filename));
@@ -44,14 +45,14 @@ export function ProgramSet({
                             className="h-8 flex-none rounded-md border border-transparent px-3 font-mono text-xs text-muted-foreground data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-none"
                         >
                             {p.filename.slice(prefix.length)}
-                            {fixes[p.filename] && <span className="ml-1.5 size-1.5 rounded-full bg-highlight" aria-label="fixed" />}
+                            {fixes[p.filename] && <span className="ml-1.5 size-1.5 rounded-full bg-highlight" aria-label={fixes[p.filename].written ? "written for this site" : "fixed"} />}
                         </TabsTrigger>
                     ))}
                 </TabsList>
             </div>
             {programs.map((p) => (
                 <TabsContent key={p.filename} value={p.filename}>
-                    <CodeBlock {...p} sourceUrl={urlFor?.(p.filename)} fixNote={fixes[p.filename]} />
+                    <CodeBlock {...p} sourceUrl={urlFor?.(p.filename)} fixNote={fixes[p.filename]?.note} written={fixes[p.filename]?.written} />
                 </TabsContent>
             ))}
         </Tabs>

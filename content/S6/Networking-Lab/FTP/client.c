@@ -52,7 +52,7 @@ int main(int argc, char * argv[]) {
                 printf("Enter filename:");
                 scanf("%s", name);
                 printf("name of file = %s\n", name);
-                if ((fd = open(name, O_WRONLY | O_CREAT | O_TRUNC, 0644)) < 0) {
+                if ((fd = open(name, O_WRONLY | O_CREAT, 0644)) < 0) {
                     perror("Error in opening file ");
                     exit(1);
                 }
@@ -68,6 +68,10 @@ int main(int argc, char * argv[]) {
                     write(fd, buffer, n);
                     i += n;
                 } while (n > 0);
+                /* Trim the file to what was received. Truncating before the
+                   transfer would empty the file the server is about to send
+                   when both run in the same folder. */
+                ftruncate(fd, i);
                 close(fd);
                 close(sock_data);
                 if (buffer[0] == '@') {

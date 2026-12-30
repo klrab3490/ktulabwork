@@ -14,7 +14,7 @@ export const records: LabRecords = {
                     "Listen for incoming connections using listen() with a backlog of 5.",
                     "Accept a client connection using accept() and print \"Client connected\".",
                     "Clear the buffer and receive a message from the client using recv(). If recv() returns 0 or less, the client has disconnected, so go to step 10. Otherwise print the message.",
-                    "Read a reply message from the keyboard and send only its strlen() bytes to the client using send().",
+                    "Read a reply message from the keyboard. If the input has ended (Ctrl+D), leave the loop. Otherwise send only its strlen() bytes to the client using send().",
                     "Repeat from step 7 to continue the chat.",
                     "Close the client socket.",
                     "Stop.",
@@ -42,7 +42,7 @@ export const records: LabRecords = {
         outputKind: "run",
         result: "The client-server chat application using TCP sockets was implemented in C and the messages were exchanged successfully.",
         fixes: [
-            { file: "TCP/server.c", note: "The port was stored without htons(), so the server listened on a byte-swapped port, and every reply sent the whole 1024-byte buffer. It now uses htons(port), sends only strlen(buffer) bytes and leaves the loop when the client disconnects." },
+            { file: "TCP/server.c", note: "The port was stored without htons(), so the server listened on a byte-swapped port, and every reply sent the whole 1024-byte buffer. It now uses htons(port), sends only strlen(buffer) bytes, and leaves the loop when the client disconnects or the server's input ends." },
             { file: "TCP/client.c", note: "The port was stored without htons(), so the client could not reach the server on port 5566. It now uses htons(port) and stops cleanly at the end of input or when the server disconnects." },
         ],
     },
@@ -198,6 +198,8 @@ export const records: LabRecords = {
         outputKind: "run",
         result: "The Stop and Wait, Go-Back-N and Selective Repeat sliding window protocols were implemented and simulated in C using TCP sockets, and lost or corrupted frames were retransmitted successfully.",
         fixes: [
+            { file: "Sliding Window Protocols/Stop and Wait/server.c", written: true, note: "This receiver was written for this site. The original repository's Stop and Wait files were copies of the Selective Repeat programs, so it is not Vivek K J's work." },
+            { file: "Sliding Window Protocols/Stop and Wait/client.c", written: true, note: "This sender was written for this site. The original repository's Stop and Wait files were copies of the Selective Repeat programs, so it is not Vivek K J's work." },
             { file: "Sliding Window Protocols/gobackn/server.c", note: "The condition if (ch = 'd') assigned instead of comparing, the int frame number was read and written with only 1 byte, and the headers for read, write, sleep and rand were missing, so it did not compile. It now uses ==, sends sizeof(int) bytes, includes unistd.h and stdlib.h, declares int main and stops when the client disconnects." },
             { file: "Sliding Window Protocols/gobackn/client.c", note: "The int frame number was sent and received with only 1 byte, main had no return type and unistd.h was missing, so it did not compile. It now sends sizeof(int) bytes, declares int main and waits for the receiver thread with pthread_join() instead of a busy while (1) loop." },
             { file: "Sliding Window Protocols/Selective Repeat/server.c", note: "Port 8888 was set without htons(), the socket and stdlib headers were missing so it did not compile, and the int frame number was sent with only 1 byte. It now uses htons(8888), includes the missing headers, sends sizeof(int) bytes and stops when the client disconnects." },
@@ -256,9 +258,9 @@ export const records: LabRecords = {
                     "Create a TCP data socket for the next transfer.",
                     "Read a command from the user and send it on the control connection.",
                     "If the command is \"close\", close both sockets and go to step 11.",
-                    "Read the filename from the user, create (or empty) a local file with that name with permissions 0644 and send the filename on the control connection.",
+                    "Read the filename from the user, open the local file with that name, creating it with permissions 0644 if needed (it is not emptied yet), and send the filename on the control connection.",
                     "Connect the data socket to the server on port p + 1, retrying until the connection succeeds.",
-                    "Read the data connection in blocks and write each block to the local file until no more data is received, then close the file and the data socket.",
+                    "Read the data connection in blocks and write each block to the local file until no more data is received, then trim the file to the number of bytes received and close the file and the data socket.",
                     "If the received message begins with '@', print it and delete the local file. Repeat from step 4.",
                     "Stop.",
                 ],
@@ -272,7 +274,7 @@ export const records: LabRecords = {
         result: "The file transfer protocol using separate TCP control and data connections was implemented in C and the file was transferred from the server to the client successfully.",
         fixes: [
             { file: "FTP/server.c", note: "htons(atoi(argv[1] + 1)) added 1 to the string pointer instead of the port, listen() was called twice and the success message was written into the downloaded file. It now uses htons(atoi(argv[1]) + 1), calls listen() once, prints the success message on the server and stops the child when the client disconnects." },
-            { file: "FTP/client.c", note: "open() was called with O_CREAT but no file mode, so the new file got random permissions, and the file was never closed. It now opens the file with O_TRUNC and mode 0644 and closes the file and data socket after each transfer." },
+            { file: "FTP/client.c", note: "open() was called with O_CREAT but no file mode, so the new file got random permissions, and the file was never closed. It now opens the file with mode 0644, trims it to the bytes received once the transfer ends, and closes the file and data socket after each transfer. Truncating before the transfer would empty the file the server is sending when both run in the same folder." },
         ],
     },
     Exp8: {

@@ -226,7 +226,7 @@ export default async function ExperimentPage({ params }: Props) {
 
                 {programs.length > 0 && (
                     <Section id="program" title={programs.length > 1 ? `Programs (${programs.length} files)` : "Program"}>
-                        <ProgramSet programs={programs} urlFor={urlFor} fixes={Object.fromEntries((e.fixes ?? []).map((f) => [f.file, f.note]))} />
+                        <ProgramSet programs={programs} urlFor={urlFor} fixes={Object.fromEntries((e.fixes ?? []).map((f) => [f.file, f]))} />
                     </Section>
                 )}
 

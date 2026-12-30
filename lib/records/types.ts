@@ -10,6 +10,11 @@ export type Fix = {
     file: string;
     /** One or two plain sentences: what was wrong and what changed. */
     note: string;
+    /**
+     * The file was written for this site and has no original upstream:
+     * it gets no "Original" link, and the note says so.
+     */
+    written?: boolean;
 };
 
 /** A titled output, for experiments with several programs (server and client, each gate, ...). */

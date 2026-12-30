@@ -58,7 +58,8 @@ addr_size = sizeof(client_addr);
     printf("Client: %s\n", buffer);
     bzero(buffer, 1024);
     printf("Enter message: ");
-	fgets(buffer,1024,stdin);
+	if (fgets(buffer,1024,stdin) == NULL) // end of input: stop the chat
+      break;
     printf("Server: %s\n", buffer);
     send(client_sock, buffer, strlen(buffer), 0);
   }

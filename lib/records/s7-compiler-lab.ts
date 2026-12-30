@@ -174,7 +174,7 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "YACC Programs/Program to detect valid Identifier/id.y",
-                note: "yylex() and yyerror() were used before they were declared, which newer C compilers reject as an error. Declarations for both were added at the top.",
+                note: "yylex() and yyerror() were used before they were declared, which newer C compilers reject as an error. Declarations for both were added at the top, with yyerror() returning void as current Bison expects.",
             },
         ],
         output: "$ ./a.out\n\nEnter name for identifier abc\n\nIt is an identifier!\n\n$ ./a.out\n\nEnter name for identifier _a1\n\nIt is an identifier!\n\n$ ./a.out\n\nEnter name for identifier 1abc\n\nIts not an identifier!",
@@ -214,7 +214,7 @@ export const records: LabRecords = {
         fixes: [
             {
                 file: "YACC Programs/Program to detect valid Arithmetic Expression/arith.y",
-                note: "All four operators had the same precedence, the error message said \"expressiono\", and yylex() and yyerror() were not declared, which newer compilers reject. * and / now have higher precedence than + and -, the message is corrected and both functions are declared.",
+                note: "All four operators had the same precedence, the error message said \"expressiono\", and yylex() and yyerror() were not declared, which newer compilers reject. * and / now have higher precedence than + and -, the message is corrected and both functions are declared, with yyerror() returning void as current Bison expects.",
             },
             {
                 file: "YACC Programs/Program to detect valid Arithmetic Expression/arith.l",
@@ -358,13 +358,13 @@ export const records: LabRecords = {
             "Collect the operand on its right in the same way, moving right.",
             "Replace the operator in str with tmpch and print \"tmpch = left op right\".",
             "Decrement tmpch to get the next temporary name, and repeat from step 5 for the next operator.",
-            "Finally find the = sign, collect the left and right sides of it and print \"left = right\" as the last assignment.",
+            "Finally find the = sign. If there is none, stop here. Otherwise collect the left and right sides of it and print \"left = right\" as the last assignment.",
             "Stop.",
         ],
         fixes: [
             {
                 file: "Intermediate Code Generator/main.c",
-                note: "Division was always done before multiplication and addition before subtraction, so a=b-c+d became b-(c+d). The last line also assumed the left side of = was one character, and longer operands came out reversed. Operators of equal precedence now go left to right, and the left side is read from the actual = sign in the right order.",
+                note: "Division was always done before multiplication and addition before subtraction, so a=b-c+d became b-(c+d). The last line also assumed the left side of = was one character, and longer operands came out reversed. Operators of equal precedence now go left to right, and the left side is read from the actual = sign in the right order. Input without an = no longer reads outside the string.",
             },
         ],
         output: "$ ./a.out\nInput :a=b-c+d\nThe intermediate code:\n\tZ = b-c\t\t\n\tY = Z+d\t\t\n\ta = Y\n\n$ ./a.out\nInput :sum=a+b*c/d\nThe intermediate code:\n\tZ = b*c\t\t\n\tY = Z/d\t\t\n\tX = a+Y\t\t\n\tsum = X",
