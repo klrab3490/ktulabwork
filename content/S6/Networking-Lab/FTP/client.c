@@ -65,13 +65,18 @@ int main(int argc, char * argv[]) {
                 }
                 do {
                     n = read(sock_data, buffer, sizeof(buffer));
-                    write(fd, buffer, n);
-                    i += n;
+                    if (n > 0) { /* count only bytes actually received */
+                        write(fd, buffer, n);
+                        i += n;
+                    }
                 } while (n > 0);
+                if (n < 0)
+                    perror("Error while receiving file");
                 /* Trim the file to what was received. Truncating before the
                    transfer would empty the file the server is about to send
                    when both run in the same folder. */
-                ftruncate(fd, i);
+                if (ftruncate(fd, i) < 0)
+                    perror("Error in trimming file");
                 close(fd);
                 close(sock_data);
                 if (buffer[0] == '@') {

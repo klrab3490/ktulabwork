@@ -274,7 +274,7 @@ export const records: LabRecords = {
         result: "The file transfer protocol using separate TCP control and data connections was implemented in C and the file was transferred from the server to the client successfully.",
         fixes: [
             { file: "FTP/server.c", note: "htons(atoi(argv[1] + 1)) added 1 to the string pointer instead of the port, listen() was called twice and the success message was written into the downloaded file. It now uses htons(atoi(argv[1]) + 1), calls listen() once, prints the success message on the server and stops the child when the client disconnects." },
-            { file: "FTP/client.c", note: "open() was called with O_CREAT but no file mode, so the new file got random permissions, and the file was never closed. It now opens the file with mode 0644, trims it to the bytes received once the transfer ends, and closes the file and data socket after each transfer. Truncating before the transfer would empty the file the server is sending when both run in the same folder." },
+            { file: "FTP/client.c", note: "open() was called with O_CREAT but no file mode, so the new file got random permissions, and the file was never closed. It now opens the file with mode 0644, counts only the bytes actually received, trims the file to that count once the transfer ends, and closes the file and data socket after each transfer. Truncating before the transfer would empty the file the server is sending when both run in the same folder." },
         ],
     },
     Exp8: {
