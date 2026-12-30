@@ -396,7 +396,6 @@ export const semesters: Semester[] = [
             },
         ],
     },
-    { slug: "S8", number: 8, labs: [] },
 ];
 
 /* ---------- lookups ---------- */

@@ -9,7 +9,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Add a program** for an experiment that doesn't have one yet.
 - **Write the record sections** (aim, algorithm, output, result) for an experiment that only has code. Every experiment page lists what's missing.
 - **Fix a program** that doesn't compile, gives wrong output, or doesn't match the syllabus.
-- **Add a lab or semester** that isn't on the site, such as S8.
+- **Add a lab or semester** that isn't on the site yet.
 - **Report a problem** with a [bug report](https://github.com/klrab3490/ktulabwork/issues/new?template=program-bug.yml) if you can't fix it yourself.
 
 ## Rules for programs
