@@ -4,7 +4,8 @@
 
 void main(){
 	FILE *f1;
-	char c, str[20];
+	int c, prev='\n';
+	char str[20];
 	int lineno=0, num=0, i=0;
 	char *keywords[] = {"auto", "break", "case", "char", "const", "continue", 
 	                    "default", "do", "double", "else", "enum", "extern", 
@@ -60,6 +61,10 @@ void main(){
 		}else{
 			printf("%c is a special symbol \n", c);
 		}
+		prev = c;
+	}
+	if(prev != '\n'){
+		lineno++; // last line has no newline at the end
 	}
 	printf("Total no. of lines are : %d \n", lineno);
 	fclose(f1);

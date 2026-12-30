@@ -30,16 +30,16 @@ void main() {
       if (inp[i] == '+') {
         q1 = pop();
         q2 = pop();
-        printf("\nMOV %c %c", v, q1);
-        printf("\nMOV %c %c", (v + 1), q2);
+        printf("\nMOV %c %c", v, q2);
+        printf("\nMOV %c %c", (v + 1), q1);
         printf("\nADD %c %c", (v), (v + 1));
         push(v);
         v++;
       } else if (inp[i] == '*') {
         q1 = pop();
         q2 = pop();
-        printf("\nMOV %c %c", v, q1);
-        printf("\nMOV %c %c", (v + 1), q2);
+        printf("\nMOV %c %c", v, q2);
+        printf("\nMOV %c %c", (v + 1), q1);
         printf("\nMUL %c %c", (v), (v + 1));
         push(v);
         v++;
@@ -47,8 +47,8 @@ void main() {
       } else if (inp[i] == '-') {
         q1 = pop();
         q2 = pop();
-        printf("\nMOV %c %c", v, q1);
-        printf("\nMOV %c %c", (v + 1), q2);
+        printf("\nMOV %c %c", v, q2);
+        printf("\nMOV %c %c", (v + 1), q1);
         printf("\nSUB %c %c", (v), (v + 1));
         push(v);
         v++;
@@ -56,8 +56,8 @@ void main() {
       } else if (inp[i] == '/') {
         q1 = pop();
         q2 = pop();
-        printf("\nMOV %c %c", v, q1);
-        printf("\nMOV %c %c", (v + 1), q2);
+        printf("\nMOV %c %c", v, q2);
+        printf("\nMOV %c %c", (v + 1), q1);
         printf("\nDIV %c %c", (v), (v + 1));
         push(v);
         v++;
@@ -67,11 +67,8 @@ void main() {
         q1 = pop();
         q2 = pop();
 
-        printf("\nMOV %c %c", v, q1);
-        printf("\nMOV %c %c", (v + 1), q2);
-        printf("\nMOV %c %c", (v), (v + 1));
-        push(v);
-        v++;
+        printf("\nMOV %c %c", q2, q1);
+        push(q2);
       }
     }
   }

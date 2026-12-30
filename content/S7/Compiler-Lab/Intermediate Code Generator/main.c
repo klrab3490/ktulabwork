@@ -23,24 +23,14 @@ void main() {
 }
 void findopr() {
   for (i = 0; str[i] != '\0'; i++)
-    if (str[i] == '/') {
+    if (str[i] == '/' || str[i] == '*') {
       k[j].pos = i;
-      k[j++].op = '/';
+      k[j++].op = str[i];
     }
   for (i = 0; str[i] != '\0'; i++)
-    if (str[i] == '*') {
+    if (str[i] == '+' || str[i] == '-') {
       k[j].pos = i;
-      k[j++].op = '*';
-    }
-  for (i = 0; str[i] != '\0'; i++)
-    if (str[i] == '+') {
-      k[j].pos = i;
-      k[j++].op = '+';
-    }
-  for (i = 0; str[i] != '\0'; i++)
-    if (str[i] == '-') {
-      k[j].pos = i;
-      k[j++].op = '-';
+      k[j++].op = str[i];
     }
 }
 
@@ -54,17 +44,18 @@ void explore() {
     printf("\n");
     i++;
   }
-  fleft(1);
-  fright(1);
+  fleft(strchr(str, '=') - str);
+  fright(strchr(str, '=') - str);
   printf("\t%s = %s\n", left, right);
 }
 
 void fleft(int x) {
   x--;
   strcpy(left, "");
-  while (str[x] != '+' && str[x] != '-' && str[x] != '*' && str[x] != '/' && str[x] != '=' && str[x] != '\0') {
+  while (x >= 0 && str[x] != '+' && str[x] != '-' && str[x] != '*' && str[x] != '/' && str[x] != '=' && str[x] != '\0') {
     if (str[x] != '$') {
-      strncat(left, & str[x], 1);
+      memmove(left + 1, left, strlen(left) + 1); /* add at the front, as we move left */
+      left[0] = str[x];
       str[x] = '$';
     }
     x--;

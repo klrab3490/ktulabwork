@@ -1,6 +1,8 @@
 
 %{
 #include<stdio.h>
+int yylex(void);
+void yyerror(const char *s);
 %}
 %token NUM
 %left '+' '-'
@@ -23,7 +25,7 @@ void main()
    printf("\nEnter an arithmetic expression:\n");
    yyparse();
    }
-void yyerror()
+void yyerror(const char *s)
 {
    printf("\nInvalid expression\n");
 }

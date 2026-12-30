@@ -33,10 +33,15 @@ int main()
               check();
            }
        }
+      if(strcmp(stk,"E")==0)
+        printf("\n\nString is accepted\n");
+      else
+        printf("\n\nString is rejected\n");
 
    }
 void check()
    {
+     int r=0;
      strcpy(ac,"REDUCE TO E");
      for(z=0; z<c; z++)
        if(stk[z]=='i' && stk[z+1]=='d')
@@ -54,23 +59,28 @@ void check()
            stk[z+2]='\0';
            printf("\n$%s\t%s$\t%s",stk,a,ac);
            i=i-2;
+           r=1;
          }
      for(z=0; z<c; z++)
        if(stk[z]=='E' && stk[z+1]=='*' && stk[z+2]=='E')
          {
            stk[z]='E';
            stk[z+1]='\0';
-           stk[z+1]='\0';
+           stk[z+2]='\0';
            printf("\n$%s\t%s$\t%s",stk,a,ac);
            i=i-2;
+           r=1;
          }
      for(z=0; z<c; z++)
        if(stk[z]=='(' && stk[z+1]=='E' && stk[z+2]==')')
          {
            stk[z]='E';
            stk[z+1]='\0';
-           stk[z+1]='\0';
+           stk[z+2]='\0';
            printf("\n$%s\t%s$\t%s",stk,a,ac);
            i=i-2;
+           r=1;
          }
+     if(r)
+       check();
    }

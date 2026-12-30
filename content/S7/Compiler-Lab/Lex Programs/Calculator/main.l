@@ -11,7 +11,7 @@ sub "-"
 mul "*"
 div "/"
 eq "="
-ws [\t\n]+
+ws [ \t\n]+
 
 %%
 
