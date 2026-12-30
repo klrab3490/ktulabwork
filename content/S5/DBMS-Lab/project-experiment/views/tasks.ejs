@@ -15,6 +15,10 @@
         <form method="post" action="/tasks/<%= task.id %>?_method=DELETE" style="display: inline;">
           <button type="submit">Delete</button>
         </form>
+        <form method="post" action="/tasks/<%= task.id %>?_method=PUT" style="display: inline;">
+          <input type="text" name="description" value="<%= task.description %>" required>
+          <button type="submit">Update</button>
+        </form>
         
       </li>
     <% }); %>

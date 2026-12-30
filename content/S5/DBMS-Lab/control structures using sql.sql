@@ -1,14 +1,14 @@
 -- Sum of two numbers
 DECLARE
 A number(2);
-В number(2);
-С number(3);
+B number(2);
+C number(3);
 BEGIN
 A:=10;
 B:=20;
 C:=A+B;
 DBMS_OUTPUT.PUT_LINE(C);
-DBMS_OUTPUT.PUT_LINE('Sum of two numbers: || c');
+DBMS_OUTPUT.PUT_LINE('Sum of two numbers: ' || c);
 END;
 /
 -- postive / negative 

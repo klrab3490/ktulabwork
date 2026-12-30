@@ -9,7 +9,8 @@ END insertRecord;
 
 begin
 insertRecord(10, 21);
-end
+end;
+/
 
 -- function to find factorial
 CREATE OR REPLACE FUNCTION FACT(N NUMBER)
@@ -27,6 +28,8 @@ END FACT;
 select FACT(5) from dual;
 
 -- trigger for inserting grade
+CREATE TABLE STUDENT(roll_no INT PRIMARY KEY, name VARCHAR(20), sub1 INT, sub2 INT, sub3 INT, sub4 INT, sub5 INT, sub6 INT, status VARCHAR(10));
+
 CREATE OR REPLACE TRIGGER T1 BEFORE INSERT ON STUDENT
 FOR EACH ROW BEGIN
 IF (:new.sub1 < 20 OR :new.sub2 < 20 OR :new.sub3 < 20 OR :new.sub4 < 20 OR :new.sub5 < 20 OR :new.sub6 < 20) THEN
@@ -35,10 +38,11 @@ ELSE
     :new.status := 'Pass';
 END IF;
 END;
+/
 
 -- trigger to send error when an conditions isn't matched
 CREATE OR REPLACE TRIGGER T2 BEFORE INSERT ON EMPLOYEE
-FOR EACH ROW WHEN(NEW.SEX != 'M' OR NEW.SEX != 'F')
+FOR EACH ROW WHEN(NEW.SEX NOT IN ('M', 'F'))
 BEGIN
 RAISE_APPLICATION_ERROR(-20998, 'INVALID GENDER');
 END;

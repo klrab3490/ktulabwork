@@ -9,11 +9,11 @@ INSERT INTO workers VALUES (6, 'Sara', 'sara@example.com', 6789012345, 40000, 'C
 INSERT INTO workers VALUES (7, 'Tom', 'tom@example.com', 7890123456, 35000, 'Houston');
 INSERT INTO workers VALUES (8, 'Lisa', 'lisa@example.com', 8901234567, 30000, 'Houston');
 
-SELECT * FROM WORKERS
+SELECT * FROM WORKERS;
 
 
 SELECT CITY, COUNT(*) FROM WORKERS
-GROUP BY CITY
+GROUP BY CITY;
 
 
 SELECT City, Salary, Count(*)
