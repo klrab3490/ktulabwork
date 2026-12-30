@@ -31,9 +31,17 @@ export function SiteFooter() {
                 <div className="space-y-1">
                     <p className="text-sm">
                         Built by{" "}
-                        <a href={socials[0].href} className="font-medium underline-offset-4 hover:underline">
+                        <a href="https://rahulab.vercel.app" className="font-medium underline-offset-4 hover:underline">
                             {site.author.name}
+                        </a>{" "}
+                        (
+                        <a
+                            href={`https://github.com/${site.author.github}`}
+                            className="font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                        >
+                            @{site.author.github}
                         </a>
+                        )
                         {contributors.length > 0 && (
                             <>
                                 {" "}

@@ -1,5 +1,7 @@
 # KTU Lab Work
 
+[![CI](https://github.com/klrab3490/ktulabwork/actions/workflows/ci.yml/badge.svg)](https://github.com/klrab3490/ktulabwork/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Lab programs for KTU CSE students, organised by semester. Every experiment page follows the lab record format: Aim, Algorithm, Program, Output, Result.
 
 Built with Next.js 16, React 19, Tailwind CSS v4, shadcn/ui, Motion and Shiki.
@@ -45,4 +47,19 @@ Programs for every lab (S3 to S7) come from the lab repositories by **Vivek K J*
 
 Files in `content/` keep the folder layout of those repos, and every code block links back to its original file.
 
-Site maintained by [@klrab3490](https://github.com/klrab3490) (see `.github/CODEOWNERS`).
+## Contributing
+
+Programs, fixes and missing record sections are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and the step-by-step guide, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+The website code is released under the [MIT License](LICENSE). The lab programs in `content/` are not covered by it: they belong to their authors, as set out in [content/NOTICE.md](content/NOTICE.md).
+
+## Author
+
+Built and maintained by **Rahul A B**.
+
+- GitHub: [@klrab3490](https://github.com/klrab3490)
+- Portfolio: [rahulab.vercel.app](https://rahulab.vercel.app)
+
+Every pull request is reviewed by the maintainer (see [`.github/CODEOWNERS`](.github/CODEOWNERS)).
