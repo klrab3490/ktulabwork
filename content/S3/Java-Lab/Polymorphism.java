@@ -13,7 +13,7 @@ class Triangle extends Shape{
 }
 class Hexagon extends Shape{
         public void numOfSides(){
-                System.out.println("No. Of Sides: 7");
+                System.out.println("No. Of Sides: 6");
         }
 }
 class Polymorphism{

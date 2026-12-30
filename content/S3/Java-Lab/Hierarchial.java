@@ -16,7 +16,8 @@ class Employee{
 		System.out.println("Enter Mobile");
 		mobile = sc.nextDouble();
 		System.out.println("Enter Address");
-		address = sc.next();
+		sc.nextLine();
+		address = sc.nextLine();
 		System.out.println("Enter Salary");
 		salary = sc.nextDouble();
 	}

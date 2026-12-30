@@ -9,6 +9,7 @@ public class GarbageCollector{
 		System.gc();
 		g2 = null;
 		Runtime.getRuntime().gc();
+		Thread.sleep(1000);
 	}
 	protected void finalize() throws Throwable
 	{

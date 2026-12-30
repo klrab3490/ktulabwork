@@ -95,12 +95,13 @@ class Calculator extends JFrame implements ActionListener{
 						if(t1.getText().equals("0")){
 							throw new ArithmeticException("Divide By zero");
 						}
+						res = res/Integer.parseInt(t1.getText());
 						}catch(ArithmeticException e){
 							t1.setText(e.getMessage());
 							operation = null;
 							res = 0;
+							return;
 						}
-						res = res/Integer.parseInt(t1.getText());
 						break;
 				case "*": res=res*Integer.parseInt(t1.getText());
 					break;

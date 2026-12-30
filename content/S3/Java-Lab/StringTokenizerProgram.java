@@ -1,5 +1,5 @@
 import java.util.*;
-class StringTokenizerPrgram{
+class StringTokenizerProgram{
 	public static void main(String [] args){
 		int sum = 0;
 		Scanner sc = new Scanner(System.in);

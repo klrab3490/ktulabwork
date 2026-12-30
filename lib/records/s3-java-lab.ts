@@ -15,6 +15,9 @@ export const records: LabRecords = {
             "Otherwise print \"Palindrome String\".",
             "Stop.",
         ],
+        output: "Enter the String:\nmalayalam\nPalindrome String",
+        outputKind: "run",
+        result: "The Java program to check whether a given string is a palindrome was executed successfully and the output was verified.",
     },
     Exp2: {
         aim: "To write a Java program to find the frequency of a given character in a string.",
@@ -29,6 +32,9 @@ export const records: LabRecords = {
             "Print the frequency of the character as freq.",
             "Stop.",
         ],
+        output: "Enter the string\nprogramming in java\nEnter the character\na\nThe frequency of the character is 3",
+        outputKind: "run",
+        result: "The Java program to find the frequency of a given character in a string was executed successfully and the output was verified.",
     },
     Exp3: {
         aim: "To write a Java program to multiply two given matrices.",
@@ -45,6 +51,9 @@ export const records: LabRecords = {
             "Print the elements of C row by row.",
             "Stop.",
         ],
+        output: "Enter no. of rows of first matrix\n2\nEnter no. of columns of first matrix\n2\nA[0][0]=1\nA[0][1]=2\nA[1][0]=3\nA[1][1]=4\nEnter no. of rows of Second matrix\n2\nEnter no. of columns of Second matrix\n2\nB[0][0]=5\nB[0][1]=6\nB[1][0]=7\nB[1][1]=8\n19\t22\t\n43\t50\t",
+        outputKind: "run",
+        result: "The Java program to multiply two matrices was executed successfully and the output was verified.",
     },
     Exp4: {
         aim: "To write a Java program to demonstrate hierarchical inheritance using an Employee class and its subclasses Officer and Manager.",
@@ -62,6 +71,15 @@ export const records: LabRecords = {
             "Print the manager's details by calling m.DisplayDetails(), m.getSalary() and m.getDepartment().",
             "Stop.",
         ],
+        output: "Enter officer Details:\nEnter Name\nArun Kumar\nEnter Age\n35\nEnter Mobile\n9876543210\nEnter Address\nMG Road, Kochi\nEnter Salary\n45000\nEnter Specialisation of Officer:\nNetwork Security\nEnter Manager Details:\nEnter Name\nMeera Nair\nEnter Age\n42\nEnter Mobile\n9123456780\nEnter Address\nPalarivattom, Kochi\nEnter Salary\n75000\nEnter Department of Manager:\nFinance\nOfficer Details: \n =================\nName:Arun Kumar\nAge:35\nMobile:9.87654321E9\nAddress:MG Road, Kochi\nSalary:45000.0\nSpecialisation:Network Security\nManager Details: \n =================\nName:Meera Nair\nAge:42\nMobile:9.12345678E9\nAddress:Palarivattom, Kochi\nSalary:75000.0\nDepartment:Finance",
+        outputKind: "run",
+        result: "The Java program to demonstrate hierarchical inheritance using the Employee, Officer and Manager classes was executed successfully and the output was verified.",
+        fixes: [
+            {
+                file: "Hierarchial.java",
+                note: "The address was read with sc.next(), so only its first word was stored and an address with spaces made the salary input fail. It now skips the rest of the mobile line and reads the whole address with sc.nextLine().",
+            },
+        ],
     },
     Exp5: {
         aim: "To write a Java program to demonstrate polymorphism using an abstract class Shape and its subclasses.",
@@ -75,6 +93,15 @@ export const records: LabRecords = {
             "Call numOfSides() on r, t and h to print the number of sides of each shape.",
             "Stop.",
         ],
+        output: "No. Of Sides: 4\nNo. Of Sides: 3\nNo. Of Sides: 6",
+        outputKind: "run",
+        result: "The Java program to demonstrate polymorphism using the abstract class Shape and its subclasses was executed successfully and the output was verified.",
+        fixes: [
+            {
+                file: "Polymorphism.java",
+                note: "Hexagon printed 7 as its number of sides. It now prints 6.",
+            },
+        ],
     },
     Exp6: {
         aim: "To write a Java program to demonstrate the working of the garbage collector.",
@@ -87,8 +114,18 @@ export const records: LabRecords = {
             "Request garbage collection by calling System.gc().",
             "Set g2 = null so that the second object becomes unreachable.",
             "Request garbage collection again by calling Runtime.getRuntime().gc().",
+            "Make the main thread sleep for 1000 milliseconds so that the finalizers can run before the program ends.",
             "When an unreachable object is collected, finalize() runs and prints its message.",
             "Stop.",
+        ],
+        output: "GarbageCollector@2b2fa4f7\nGarbageCollector@7ad041f3\nGarbage Collector is called\nObject is garbage collected GarbageCollector@2b2fa4f7\nGarbage Collector is called\nObject is garbage collected GarbageCollector@7ad041f3",
+        outputKind: "run",
+        result: "The Java program to demonstrate the working of the garbage collector was executed successfully and the output was verified.",
+        fixes: [
+            {
+                file: "GarbageCollector.java",
+                note: "The program ended right after the last gc() call, so on newer JDKs the finalize() messages were cut off or not printed at all. A one second Thread.sleep() at the end of main gives the finalizers time to print.",
+            },
         ],
     },
     Exp7: {
@@ -105,6 +142,22 @@ export const records: LabRecords = {
             "Close fr and fw.",
             "Stop.",
         ],
+        output: [
+            {
+                title: "sample.txt (input file)",
+                text: "Welcome to the OOP lab.\nThis file is copied using FileReader and FileWriter.",
+            },
+            {
+                title: "Console output",
+                text: "Welcome to the OOP lab.\nThis file is copied using FileReader and FileWriter.",
+            },
+            {
+                title: "WritedSample.txt (created by the program)",
+                text: "Welcome to the OOP lab.\nThis file is copied using FileReader and FileWriter.",
+            },
+        ],
+        outputKind: "run",
+        result: "The Java program to read the contents of a file, display them and copy them into another file was executed successfully and the output was verified.",
     },
     Exp8: {
         aim: "To write a Java program to read a line of integers, display each integer and print their sum using the StringTokenizer class.",
@@ -120,6 +173,15 @@ export const records: LabRecords = {
             "Print the sum.",
             "Stop.",
         ],
+        output: "Enter numbers seperated by Spaces: 10 20 30 40\n10\n20\n30\n40\nSum: 100",
+        outputKind: "run",
+        result: "The Java program to read a line of integers, display each integer and print their sum using StringTokenizer was executed successfully and the output was verified.",
+        fixes: [
+            {
+                file: "StringTokenizerProgram.java",
+                note: "The class was spelled StringTokenizerPrgram, which does not match the file name, so java StringTokenizerProgram could not find it. The class is now named StringTokenizerProgram.",
+            },
+        ],
     },
     Exp9: {
         aim: "To write a Java program to demonstrate exception handling using try, catch and finally blocks while dividing two numbers.",
@@ -133,6 +195,9 @@ export const records: LabRecords = {
             "In the finally block, print \"End of Operation\" whether or not an exception occurred.",
             "Stop.",
         ],
+        output: "Program to perform Division\nEnter Number 1: \n25\nEnter Number 2: \n0\n/ by zero\nEnd of Operation",
+        outputKind: "run",
+        result: "The Java program to demonstrate exception handling using try, catch and finally blocks was executed successfully and the output was verified.",
     },
     Exp10: {
         aim: "To write a Java program that implements a multi-threaded application with three threads, where the first thread generates random integers, the second prints the square of even numbers and the third prints the cube of odd numbers.",
@@ -148,6 +213,9 @@ export const records: LabRecords = {
             "In the main method, create a RandomThread object and start it.",
             "Stop.",
         ],
+        output: "Square of 60=3600\nSquare of 86=7396\nSquare of 98=9604\nSquare of 26=676\nSquare of 32=1024\nCube of 61=226981\nCube of 89=704969\nCube of 77=456533\nSquare of 62=3844\nSquare of 30=900",
+        outputKind: "run",
+        result: "The multi-threaded Java program that generates random integers and prints the square of even numbers and the cube of odd numbers was executed successfully and the output was verified.",
     },
     Exp11: {
         aim: "To write a Java program to demonstrate thread synchronization using a synchronized method.",
@@ -163,6 +231,9 @@ export const records: LabRecords = {
             "Since print() is synchronized, only one thread uses d at a time, so each message is printed fully within its brackets.",
             "Stop.",
         ],
+        output: "[Hello]\n[World]",
+        outputKind: "run",
+        result: "The Java program to demonstrate thread synchronization using a synchronized method was executed successfully and the output was verified.",
     },
     Exp12: {
         aim: "To write a Java program to implement a simple calculator using Swing that performs addition, subtraction, multiplication, division and remainder operations.",
@@ -176,11 +247,18 @@ export const records: LabRecords = {
             "If an operator or = is clicked, call doAction() with that symbol.",
             "In doAction(op), if no operation is pending, store op in operation, store the number in t1 in res and clear t1.",
             "Otherwise apply the pending operation to res and the number in t1.",
-            "For division, if the number in t1 is 0, show \"Divide By zero\" in t1 and reset res and operation.",
+            "For division, if the number in t1 is 0, show \"Divide By zero\" in t1, reset res and operation and return without dividing.",
             "If op is =, show res in t1 and reset res and operation.",
             "Otherwise store op as the pending operation and clear t1.",
             "In the main method, create a Calculator object and make it visible.",
             "Stop.",
+        ],
+        result: "The Java program to implement a simple calculator using Swing was executed successfully and the arithmetic operations were verified.",
+        fixes: [
+            {
+                file: "Calculator.java",
+                note: "On division by zero the catch block showed the message but the division still ran after it and threw an ArithmeticException. The division now happens inside the try block and the catch block returns after showing the message.",
+            },
         ],
     },
     Exp13: {
@@ -198,6 +276,7 @@ export const records: LabRecords = {
             "Otherwise fill the bottom circle with green.",
             "Stop.",
         ],
+        result: "The Java applet program to simulate a traffic light was written and run with an applet viewer on a JDK that supports applets, and the output was verified.",
     },
     Exp14: {
         aim: "To write a Java program to implement a doubly linked list with insertion, deletion and display operations.",
@@ -208,13 +287,23 @@ export const records: LabRecords = {
             "addNode(item): create a new node. If head is null, set head and tail to the new node.",
             "Otherwise set tail.next to the new node, set the new node's previous to tail and make the new node the tail.",
             "display(): if head is null, print \"Linked list is Empty\". Otherwise print the items from head to tail.",
-            "deleteNode(): print the item in tail as the deleted element and move tail to tail.previous.",
+            "deleteNode(): if tail is null, print \"Linked list is Empty\" and return. Otherwise print the item in tail as the deleted element and move tail to tail.previous.",
+            "If tail is now null, set head to null. Otherwise set tail.next to null.",
             "In the main method, create a DoublyLinkedList object dl.",
             "Insert the items 10, 20, 30, 40 and 50 using addNode().",
             "Display the list.",
             "Delete two nodes from the end using deleteNode().",
             "Display the list again.",
             "Stop.",
+        ],
+        output: "10\t20\t30\t40\t50\nDeleted Element is 50\nDeleted Element is 40\n10\t20\t30",
+        outputKind: "run",
+        result: "The Java program to implement a doubly linked list with insertion, deletion and display operations was executed successfully and the output was verified.",
+        fixes: [
+            {
+                file: "DoublyLinkedList.java",
+                note: "deleteNode() crashed on an empty list and left the old last node linked from the new tail. It now prints that the list is empty, sets the next pointer of the new tail to null, and clears head when the last node is deleted.",
+            },
         ],
     },
     Exp15: {
@@ -233,5 +322,8 @@ export const records: LabRecords = {
             "Print the sorted strings.",
             "Stop.",
         ],
+        output: "Gouthami Gouthu Hello Heyaansh Honey Raja Rani ",
+        outputKind: "run",
+        result: "The Java program to sort a list of strings using the quick sort algorithm was executed successfully and the output was verified.",
     },
 };

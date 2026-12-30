@@ -35,9 +35,18 @@ class DoublyLinkedList{
 		}
 	}
 	void deleteNode(){
+		if(tail==null){
+			System.out.println("Linked list is Empty");
+			return;
+		}
 		Node temp = tail;
 		System.out.println("Deleted Element is "+ temp.item);
 		tail=tail.previous;
+		if(tail==null){
+			head = null;
+		}else{
+			tail.next = null;
+		}
 	}
 }
 
