@@ -108,7 +108,7 @@ export const semesters: Semester[] = [
                     exp("7a", "Depth-first search", files("DFS.c")),
                     exp("7b", "Breadth-first search", files("BFS.c")),
                     exp("8", "Polynomial addition and multiplication using linked list", files("PolynomialAdditionMultiplication.c")),
-                    exp("9", "Binary tree", files("binaryTree.c")),
+                    exp("9", "Binary search tree", files("binaryTree.c")),
                     exp("10", "Hashing", files("HashTable.c")),
                     exp("11a", "Merge sort", files("mergeSort.c")),
                     exp("11b", "Quick sort", files("quickSort.c")),
@@ -127,9 +127,9 @@ export const semesters: Semester[] = [
                     exp("4", "Inheritance", files("Hierarchial.java")),
                     exp("5", "Polymorphism", files("Polymorphism.java")),
                     exp("6", "Garbage collector", files("GarbageCollector.java")),
-                    exp("7", "File handling with exceptions", files("ReadWriteFile.java")),
+                    exp("7", "Reading and writing a file", files("ReadWriteFile.java")),
                     exp("8", "String tokenizer", files("StringTokenizerProgram.java")),
-                    exp("9", "Exception handling with try, catch, throw and finally", files("Exception.java")),
+                    exp("9", "Exception handling with try, catch and finally", files("Exception.java")),
                     exp("10", "Multi-threaded program", files("MultiThread.java")),
                     exp("11", "Thread synchronization", files("ThreadSync.java")),
                     exp("12", "Simple calculator (GUI)", files("Calculator.java")),
@@ -252,7 +252,7 @@ export const semesters: Semester[] = [
                     exp(
                         "12",
                         "Arithmetic operations using MASM",
-                        files("MASM Programs/Arithmetic Operations/", "add.asm", "sub.asm", "mul.asm", "div.asm", "sort.asm"),
+                        files("MASM Programs/Arithmetic Operations/", "add.asm", "sub.asm", "mul.asm", "div.asm"),
                     ),
                     exp("13", "Pass one of a two-pass assembler", files("SS Programs/Pass 1/", "pass1.c", "input.txt", "optab.txt")),
                     exp(
@@ -313,8 +313,6 @@ export const semesters: Semester[] = [
                         "Sliding window protocols",
                         files(
                             "Sliding Window Protocols/",
-                            "Stop and Wait/server.c",
-                            "Stop and Wait/client.c",
                             "gobackn/server.c",
                             "gobackn/client.c",
                             "Selective Repeat/server.c",
