@@ -1,78 +1,135 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
+@custom-variant dark (&:is(.dark *));
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+/*
+ * Palette: "lab record at night".
+ * Dark is ink-blue (not black); light is cool paper with blue ink.
+ * --highlight is pencil-yellow, used only for focus and marks.
+ */
+:root {
+    --background: #f6f7fa;
+    --foreground: #18202e;
+    --card: #ffffff;
+    --card-foreground: #18202e;
+    --popover: #ffffff;
+    --popover-foreground: #18202e;
+    --primary: #1f5fd6;
+    --primary-foreground: #ffffff;
+    --secondary: #e9ecf2;
+    --secondary-foreground: #18202e;
+    --muted: #eceff4;
+    --muted-foreground: #5b667a;
+    --accent: #e4eaf6;
+    --accent-foreground: #18202e;
+    --destructive: #c8372d;
+    --border: #d9dee8;
+    --input: #d9dee8;
+    --ring: #1f5fd6;
+    --highlight: #b7860b;
+    --rule: #e3e7ef;
     --radius: 0.5rem;
-  }
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+}
+
+.dark {
+    --background: #0d1422;
+    --foreground: #e4e8f0;
+    --card: #151d2e;
+    --card-foreground: #e4e8f0;
+    --popover: #151d2e;
+    --popover-foreground: #e4e8f0;
+    --primary: #62c6ff;
+    --primary-foreground: #0d1422;
+    --secondary: #1c2639;
+    --secondary-foreground: #e4e8f0;
+    --muted: #1a2335;
+    --muted-foreground: #8792a8;
+    --accent: #1f2a40;
+    --accent-foreground: #e4e8f0;
+    --destructive: #f2685c;
+    --border: #253049;
+    --input: #253049;
+    --ring: #62c6ff;
+    --highlight: #f2c14e;
+    --rule: #1a2336;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-highlight: var(--highlight);
+    --color-rule: var(--rule);
+    --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        scroll-padding-top: 5rem;
+    }
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-feature-settings: "ss02";
+    }
+    ::selection {
+        background: color-mix(in oklab, var(--highlight) 35%, transparent);
+    }
+    :focus-visible {
+        outline: 2px solid var(--highlight);
+        outline-offset: 2px;
+    }
+}
+
+/* Ruled-paper backdrop: faint horizontal rules like a lab record page. */
+.ruled {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        var(--rule) 31px,
+        var(--rule) 32px
+    );
+}
+
+/* Shiki dual-theme output: swap to dark tokens under .dark */
+.shiki,
+.shiki span {
+    background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+    color: var(--shiki-dark) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
