@@ -9,6 +9,7 @@ import { FaGithub } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ModeToggle } from "@/components/mode-toggle";
+import { Logo } from "@/components/site/logo";
 import { SearchTrigger } from "@/components/site/search";
 import { cn } from "@/lib/utils";
 
@@ -26,8 +27,8 @@ export function SiteHeader({ semesters, repo }: { semesters: NavSemester[]; repo
     return (
         <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
             <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
-                <Link href="/" className="font-mono text-sm font-medium tracking-tight">
-                    <span className="text-muted-foreground">~/</span>ktu-lab-work
+                <Link href="/" className="transition-opacity hover:opacity-85">
+                    <Logo />
                 </Link>
 
                 <nav aria-label="Semesters" className="ml-4 hidden items-center md:flex">
@@ -73,7 +74,9 @@ export function SiteHeader({ semesters, repo }: { semesters: NavSemester[]; repo
                         </SheetTrigger>
                         <SheetContent side="right" className="w-[85vw] max-w-sm overflow-y-auto">
                             <SheetHeader>
-                                <SheetTitle className="font-mono text-sm">~/ktu-lab-work</SheetTitle>
+                                <SheetTitle>
+                                    <Logo />
+                                </SheetTitle>
                             </SheetHeader>
                             <nav aria-label="All labs" className="space-y-6 px-4 pb-8">
                                 {semesters.map((s) => (

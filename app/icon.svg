@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+    <style>
+        .bg { fill: #0d1422; stroke: #62c6ff; }
+        .margin { stroke: #62c6ff; stroke-opacity: 0.35; }
+        .prompt { stroke: #e4e8f0; }
+        .cursor { stroke: #f2c14e; }
+        @media (prefers-color-scheme: light) {
+            .bg { fill: #f6f7fa; stroke: #1f5fd6; }
+            .margin { stroke: #1f5fd6; stroke-opacity: 0.3; }
+            .prompt { stroke: #18202e; }
+            .cursor { stroke: #b7860b; }
+        }
+    </style>
+    <rect class="bg" x="2" y="2" width="28" height="28" rx="7" stroke-width="2.25" />
+    <line class="margin" x1="8.5" y1="3.25" x2="8.5" y2="28.75" stroke-width="1.5" />
+    <path class="prompt" d="M12.5 12L17 16L12.5 20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <line class="cursor" x1="18.5" y1="20" x2="23" y2="20" stroke-width="2.5" stroke-linecap="round" />
+</svg>
