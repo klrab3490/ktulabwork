@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KTU Lab Work
 
-## Getting Started
+Lab programs for KTU CSE students, organised by semester. Every experiment page follows the lab record format: Aim, Algorithm, Program, Output, Result.
 
-First, run the development server:
+Built with Next.js 16, React 19, Tailwind CSS v4, shadcn/ui, Motion and Shiki.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding an experiment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Put the source file(s) in `content/<Semester>/<Lab>/`, e.g. `content/S3/DS-Lab/stack.c`.
+2. Add an entry to that lab in [`lib/labs.ts`](lib/labs.ts):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```ts
+exp("1a", "Stack using array", files("stack.c"), {
+    aim: "Implement a stack using an array.",          // optional
+    algorithm: ["Start", "Read the choice", "..."],   // optional
+    output: "1. Push\n2. Pop\n...",                  // optional
+    result: "The program was executed successfully.", // optional
+    contributors: [{ name: "Your Name", github: "your-username" }], // optional
+}),
+```
 
-## Learn More
+Pages, navigation, search and prev/next links are generated from `lib/labs.ts`. Several files in one experiment show as tabs. The build fails if a listed file is missing, so typos are caught before deploy.
 
-To learn more about Next.js, take a look at the following resources:
+URLs are `/<Semester>/<Lab>/<Experiment>`, for example `/S3/DS-Lab/Exp1a`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Programs for every lab (S3 to S7) come from the lab repositories by **Vivek K J** ([@vivekkj123](https://github.com/vivekkj123)):
 
-## Deploy on Vercel
+- [ktu-s3-csl-201-ds-lab](https://github.com/vivekkj123/ktu-s3-csl-201-ds-lab)
+- [ktu-s3-csl-203-oop-lab](https://github.com/vivekkj123/ktu-s3-csl-203-oop-lab)
+- [ktu-s4-csl-202-digital-lab](https://github.com/vivekkj123/ktu-s4-csl-202-digital-lab)
+- [ktu-s4-csl-204-os-lab](https://github.com/vivekkj123/ktu-s4-csl-204-os-lab)
+- [ktu-s5-csl-331-ssmp-lab](https://github.com/vivekkj123/ktu-s5-csl-331-ssmp-lab)
+- [ktu-s5-csl-333-dbms-lab](https://github.com/vivekkj123/ktu-s5-csl-333-dbms-lab)
+- [ktu-s6-csl-332-networking-lab](https://github.com/vivekkj123/ktu-s6-csl-332-networking-lab)
+- [ktu-s7-csl-411-compiler-lab](https://github.com/vivekkj123/ktu-s7-csl-411-compiler-lab)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Files in `content/` keep the folder layout of those repos, and every code block links back to its original file.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Site maintained by [@klrab3490](https://github.com/klrab3490) (see `.github/CODEOWNERS`).
