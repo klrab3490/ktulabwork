@@ -40,6 +40,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
    - `files("a.c", "b.c")` lists files in the lab folder. Start with a folder name ending in `/` to prefix it: `files("TCP/", "server.c", "client.c")`.
    - The language is picked from the file extension. Set `lang` on a file only when that's wrong.
    - Add yourself under `contributors` and your name and avatar appear on the page.
+   - Aim and algorithm text for existing experiments lives in `lib/records/<semester>-<lab>.ts`, keyed by slug (`Exp1a`). Edit it there. The algorithm is a list of steps that starts with "Start." and ends with "Stop.". For an experiment with several programs, it can be a list of `{ title, steps }` parts, one per program. Describe what the program in `content/` actually does.
 4. Check your work:
 
    ```bash
