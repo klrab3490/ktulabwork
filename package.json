@@ -2,6 +2,20 @@
   "name": "ktulabwork",
   "version": "0.1.0",
   "private": true,
+  "description": "Lab programs for KTU CSE students, organised by semester.",
+  "license": "MIT",
+  "author": {
+    "name": "Rahul A B",
+    "url": "https://rahulab.vercel.app"
+  },
+  "homepage": "https://github.com/klrab3490/ktulabwork#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klrab3490/ktulabwork.git"
+  },
+  "bugs": {
+    "url": "https://github.com/klrab3490/ktulabwork/issues"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
