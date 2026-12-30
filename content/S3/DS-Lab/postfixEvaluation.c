@@ -25,6 +25,7 @@ void push(int item){
 int pop(){
 	if(top==-1){
 		printf("Stack Underflow");
+		return 0;
 	}else{
 		int item = stack[top];
 		top = top-1;
@@ -44,11 +45,11 @@ void display(){
 // Main function
 void main(){
 	char postfix[100];
-	printf("Enter Postfix Expression: ");
+	printf("Enter Postfix Expression (single-digit operands, end with ')'): ");
 	scanf("%s", postfix);
-	for(int i=0; postfix[i]!=')'; i++)
+	for(int i=0; postfix[i]!=')' && postfix[i]!='\0'; i++)
 	{
-		if(isalnum(postfix[i]))
+		if(isdigit(postfix[i]))
 		{
 			push(postfix[i] - '0');
 		}
@@ -72,11 +73,13 @@ void main(){
 					res=b/a;
 					break;
 				case '^':
-					res=b^a;
+					res=1;
+					for(int k=0; k<a; k++)
+						res=res*b;
 					break;
 			}
 			push(res);
 		}
 	}
-	display();
+	printf("Result: %d", pop());
 }

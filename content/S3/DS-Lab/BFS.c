@@ -48,7 +48,7 @@ void bfs(int v){
 	enqueue(v);
 	while(FRONT != -1){
 		v = dequeue();
-		for(i=1; i<=n; i++){
+		for(i=0; i<n; i++){
 			if(mat[v][i] && !visited[i]){
 				visited[i]=1;
 				enqueue(i);

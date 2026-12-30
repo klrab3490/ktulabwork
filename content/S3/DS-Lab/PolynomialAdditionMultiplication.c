@@ -189,7 +189,7 @@ void removeDuplicates(struct node *start)
 			    dup = ptr2->link;
 			    ptr2->link = ptr2->link->link;
 			    // remove the 2nd element
-			   //delete (dup);
+			   free(dup);
 			}
 			else
 			    ptr2 = ptr2->link;

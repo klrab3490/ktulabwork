@@ -11,7 +11,7 @@ S3 CSA
 #define MAX_SIZE 100
 // Global variables
 char stack[MAX_SIZE];
-char postfix[20];
+char postfix[100];
 int top=-1;
 // Function to push
 void push(char item){
@@ -71,7 +71,7 @@ void main(){
 			case '*':
 			case '/':
 			case '^':
-				if(precedence(infix[i]) > precedence(stack[top])){
+				if(top==-1 || precedence(infix[i]) > precedence(stack[top])){
 					push(infix[i]);
 				}
 				else if(precedence(infix[i]) <= precedence(stack[top])){
@@ -80,7 +80,7 @@ void main(){
 						push(infix[i]);
 					}
 					else{
-						while(precedence(infix[i]) <= precedence(stack[top])){
+						while(top!=-1 && precedence(infix[i]) <= precedence(stack[top])){
 							postfix[j] = pop();
 							j++;
 						}
@@ -98,5 +98,11 @@ void main(){
 				j++;
 		}		
 	}
+	// Pop the operators left on the stack
+	while(top!=-1){
+		postfix[j] = pop();
+		j++;
+	}
+	postfix[j] = '\0';
 	printf("%s", postfix);
 }

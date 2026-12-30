@@ -5,7 +5,6 @@ S3 CSA
 */
 #include<stdio.h>
 #include<stdlib.h>
-#include<malloc.h>
 // Main function
 struct node{
 	int data;
@@ -66,8 +65,13 @@ void InsertionAfter(){
 	}
 	else{
 		temp = head;
-		while(temp->data != x){
+		while(temp != NULL && temp->data != x){
 			temp = temp->next;
+		}
+		if(temp == NULL){
+			printf("Element not found");
+			free(new);
+			return;
 		}
 		new->next = temp->next;
 		temp->next = new;
@@ -75,11 +79,14 @@ void InsertionAfter(){
 	
 }
 void deleteBeginning(){
+	struct node * temp;
 	if(head==NULL){
 		printf("Linked List is Empty");
 	}
 	else{
+		temp = head;
 		head = head->next;
+		free(temp);
 	}
 }
 void deleteEnd(){
@@ -90,11 +97,17 @@ void deleteEnd(){
 	}
 	else{
 			temp = head;
+			if(temp->next == NULL){
+				head = NULL;
+				free(temp);
+				return;
+			}
 			while(temp->next != NULL){
 				prev = temp;
 				temp = temp->next;
 			}
 			prev->next = NULL;	
+			free(temp);
 	}
 }
 void deleteX(){
@@ -108,11 +121,21 @@ void deleteX(){
 	}
 	else{
 			temp = head;
-			while(temp->data != item){
+			if(temp->data == item){
+				head = head->next;
+				free(temp);
+				return;
+			}
+			while(temp != NULL && temp->data != item){
 				prev = temp;
 				temp = temp->next;
 			}
+			if(temp == NULL){
+				printf("Element not found");
+				return;
+			}
 			prev->next = temp->next;	
+			free(temp);
 	}
 }
 void display(){

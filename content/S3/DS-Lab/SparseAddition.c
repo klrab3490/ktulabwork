@@ -5,7 +5,7 @@ S3 CSA
 */
 
 #include<stdio.h>
-int rows, cols, sparseA[10][10], sparseB[10][10], Result[10][10];
+int rows, cols, sparseA[401][3], sparseB[401][3], Result[401][3];
 // Function for converting both matrices into sparse
 void convertToSparse(int mat1[20][20], int mat2[20][20]){
 	int i, j, count, k;
@@ -54,7 +54,7 @@ void sparseAdd(){
 		}
 		else if(sparseA[apos][0] == sparseB[bpos][0]){
 			Result[rpos][0] = sparseA[apos][0];
-			if (sparseA[apos][1] < sparseB[bpos][1] && apos < sparseA[0][2])
+			if (sparseA[apos][1] < sparseB[bpos][1])
             {
                 Result[rpos][1] = sparseA[apos][1];
                 Result[rpos][2] = sparseA[apos][2];
